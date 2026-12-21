@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR-Karte · mount memory</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+@page{size:148mm 105mm;margin:0}
+body{background:#e9e4dc;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px 12px}
+.tools{max-width:560px;text-align:center;color:var(--muted);font-size:14px}
+.card{width:148mm;height:105mm;background:var(--cream);display:grid;grid-template-columns:1fr 52mm;gap:8mm;padding:10mm;position:relative;overflow:hidden;
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.45);-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:var(--z,1)}
+.card .hand{font-size:17pt;margin:0}
+.card h1{font-size:21pt;margin:1mm 0 1.5mm}
+.card .dates{font-family:Comfortaa,sans-serif;color:var(--petrol);font-size:10pt;margin:0 0 4mm}
+.card p.t{font-size:9pt;line-height:1.5;margin:0}
+.card .logo{position:absolute;left:10mm;bottom:8mm;font-size:10pt}.card .logo svg{height:12px}
+.qr{align-self:center;background:#fff;border-radius:5mm;padding:4mm;text-align:center;font-size:8pt;font-weight:600;color:var(--green)}
+.qr svg{width:100%;height:auto;display:block;margin-bottom:2mm}
+.hill{position:absolute;right:-10mm;bottom:-14mm;width:70mm;fill:var(--green);opacity:.06}
+@media print{body{background:none;padding:0;display:block}.tools{display:none}.card{zoom:1!important;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="tools"><p>Diese Karte führt per QR-Code auf die Sammelseite. Drucken: Format 14,8 × 10,5 cm (A6 quer), Ränder „Keine“, Hintergrundgrafiken an. Oder einfach als Bild auf dem Handy zeigen.</p>
+<button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
+<div class="card" id="card"></div>
+<script src="config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="common.js"></script>
+<script>
+{
+  const { C, MOUNTAIN, logo, esc } = MM, P = C.person;
+  const url = new URL("index.html", location.href).href.replace(/index\.html$/, "");
+  const q = qrcode(0, "M"); q.addData(url); q.make();
+  document.getElementById("card").innerHTML = `
+    <div><p class="hand">Weißt du noch?</p><h1>${esc(P.name)}</h1><p class="dates">${esc(P.dates)}</p>
+    <p class="t">Teile deine Erinnerung, ein Foto oder ein Video. Aus allen Beiträgen entsteht ein Buch für die Familie. Ganz ohne Anmeldung.</p></div>
+    <div class="qr">${q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })}Code scannen</div>
+    ${logo()}${MOUNTAIN.replace("<svg", '<svg class="hill"')}`;
+  const z = () => document.documentElement.style.setProperty("--z", Math.min(1, (innerWidth - 24) / 559).toFixed(3));
+  z(); addEventListener("resize", z);
+  document.getElementById("print").addEventListener("click", () => window.print());
+}
+</script>
+</body>
+</html>
