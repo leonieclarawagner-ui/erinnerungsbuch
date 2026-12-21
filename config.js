@@ -6,8 +6,8 @@ window.MM_CONFIG = {
   bucket: "erinnerungen",
 
   person: {
-    name: "Vorname Nachname",
-    dates: "1950 – 2026",
+    name: "Kurt Renner",
+    dates: "",
     // Foto liegt neben der Seite in assets/. Leer lassen, dann erscheint das Berg-Zeichen.
     photo: "",
     // Ein Satz für die erste Seite. Leer lassen, wenn nicht gewünscht.
