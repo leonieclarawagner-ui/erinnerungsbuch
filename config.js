@@ -5,6 +5,9 @@ window.MM_CONFIG = {
   supabaseAnonKey: "sb_publishable_nuFcnQT2aLfRVsij_DP59g_Vfbjylhh",
   bucket: "erinnerungen",
 
+  // Adresse der Gäste-Seite (für QR-Code und Karte)
+  siteUrl: "https://leonieclarawagner-ui.github.io/erinnerungsbuch/",
+
   person: {
     name: "Kurt Renner",
     firstName: "Kurt",

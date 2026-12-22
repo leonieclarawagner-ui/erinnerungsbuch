@@ -3,46 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QR-Karte · mount memory</title>
+<title>Karte für die Gäste · mount memory</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
-@page{size:148mm 105mm;margin:0}
-body{background:#e9e4dc;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px 12px}
+/* Zwei Varianten:
+   karte.html        eine Karte A6 quer (148 x 105 mm), z. B. für die Druckerei
+   karte.html#bogen  A4 quer mit 4 Karten (je 140 x 99 mm) und Schnittmarken, für den Drucker zu Hause */
+:root{--w:148mm;--h:105mm}
+body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .tools{max-width:560px;text-align:center;color:var(--muted);font-size:14px}
-.card{width:148mm;height:105mm;background:var(--cream);display:grid;grid-template-columns:1fr 52mm;gap:8mm;padding:10mm;position:relative;overflow:hidden;
-  box-shadow:0 10px 30px -18px rgba(0,0,0,.45);-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:var(--z,1)}
-.card .hand{font-size:17pt;margin:0}
-.card h1{font-size:21pt;margin:1mm 0 1.5mm}
-.card .dates{font-family:Comfortaa,sans-serif;color:var(--petrol);font-size:10pt;margin:0 0 4mm}
-.card p.t{font-size:9pt;line-height:1.5;margin:0}
-.card .logo{position:absolute;left:10mm;bottom:8mm;font-size:10pt}.card .logo svg{height:12px}
-.qr{align-self:center;background:#fff;border-radius:5mm;padding:4mm;text-align:center;font-size:8pt;font-weight:600;color:var(--green)}
-.qr svg{width:100%;height:auto;display:block;margin-bottom:2mm}
-.hill{position:absolute;right:-10mm;bottom:-14mm;width:70mm;fill:var(--green);opacity:.06}
-@media print{body{background:none;padding:0;display:block}.tools{display:none}.card{zoom:1!important;box-shadow:none}}
+.sheet{background:#fff;position:relative;box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.single .sheet{width:var(--w);height:var(--h)}
+.bogen{--w:140mm;--h:99mm}
+.bogen .sheet{width:297mm;height:210mm}
+.bogen .grid{position:absolute;left:8.5mm;top:6mm;display:grid;grid-template-columns:var(--w) var(--w);grid-template-rows:var(--h) var(--h)}
+.crop{position:absolute;background:#9aa39f}
+.card{width:var(--w);height:var(--h);background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 43mm;gap:7mm;padding:8.5mm 9mm 8mm 10mm;
+  color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Poppins,sans-serif}
+.single .card{padding:10mm 11mm 9mm 12mm}
+.card .left{display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
+.card .inmem{font-size:7.5pt;color:#8a938f;letter-spacing:.05em;margin:0}
+.card h1{font-family:Comfortaa,sans-serif;font-weight:400;font-size:20pt;line-height:1.05;color:var(--green);margin:.5mm 0 0}
+.card .dates{font-family:Comfortaa,sans-serif;color:var(--petrol);font-size:9pt;margin:1mm 0 0}
+.card .hand{font-family:Caveat,cursive;color:var(--orange);font-size:16pt;line-height:1;margin:2.5mm 0 2mm}
+.card p.t{font-size:9pt;line-height:1.45;margin:0 0 1.6mm;text-wrap:pretty}
+.card p.t b{color:var(--green);font-weight:600}
+.card .logo{height:4.2mm;width:auto;margin-top:auto;display:block;align-self:flex-start}
+.card .right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;position:relative;z-index:1;text-align:center}
+.qr{background:#fff;border:.4mm solid var(--green);border-radius:4mm;padding:3mm;width:43mm}
+.qr svg{width:100%;height:auto;display:block}
+.scan{font-size:8.5pt;font-weight:600;color:var(--green);line-height:1.3}
+.until{font-size:8.5pt;background:var(--orange);color:#fff;border-radius:99px;padding:1mm 3.5mm;font-weight:600;white-space:nowrap}
+.url{font-size:6.5pt;color:var(--muted);line-height:1.35}
+.hill{position:absolute;right:-10mm;bottom:-16mm;width:56mm;fill:var(--green);opacity:.07;z-index:0}
+@page{size:148mm 105mm;margin:0}
+@media print{
+  body{background:none;padding:0;display:block}
+  .tools{display:none}
+  .sheet{box-shadow:none}
+}
 </style>
+<style id="pageSize"></style>
 </head>
 <body>
-<div class="tools"><p>Diese Karte führt per QR-Code auf die Sammelseite. Drucken: Format 14,8 × 10,5 cm (A6 quer), Ränder „Keine“, Hintergrundgrafiken an. Oder einfach als Bild auf dem Handy zeigen.</p>
+<div class="tools"><p id="hint"></p>
 <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
-<div class="card" id="card"></div>
-<script src="config.js?v=5"></script>
+<div class="sheet" id="sheet"></div>
+<script src="config.js?v=6"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="common.js?v=5"></script>
+<script src="common.js?v=6"></script>
 <script>
 {
   const { C, MOUNTAIN, logo, esc } = MM, P = C.person;
-  const url = new URL("index.html", location.href).href.replace(/index\.html$/, "");
+  const first = P.firstName || P.name.split(" ")[0];
+  const url = C.siteUrl || new URL(".", location.href).href;
   const q = qrcode(0, "M"); q.addData(url); q.make();
-  document.getElementById("card").innerHTML = `
-    <div><p class="hand">Weißt du noch?</p><h1>${esc(P.name)}</h1><p class="dates">${esc(P.dates)}</p>
-    <p class="t">Teile deine Erinnerung, ein Foto oder ein Video. Aus allen Beiträgen entsteht ein Buch für die Familie. Ganz ohne Anmeldung.</p></div>
-    <div class="qr">${q.createSvgTag({ cellSize: 3, margin: 0, scalable: true })}Code scannen</div>
-    ${logo()}${MOUNTAIN.replace("<svg", '<svg class="hill"')}`;
-  const z = () => document.documentElement.style.setProperty("--z", Math.min(1, (innerWidth - 24) / 559).toFixed(3));
-  z(); addEventListener("resize", z);
+  const qr = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  const card = () => `<div class="card">
+    <div class="left">
+      <p class="inmem">In Erinnerung an</p>
+      <h1>${esc(P.name)}</h1>
+      ${P.dates ? `<p class="dates">${esc(P.dates)}</p>` : ""}
+      <p class="hand">Weißt du noch?</p>
+      <p class="t">Jeder von uns trägt ein eigenes Stück von ${esc(first)} in sich. <b>Teile deine Erinnerung mit uns</b> und hilf uns, ${esc(first)} so vielfältig im Gedächtnis zu behalten, wie er war.</p>
+      <p class="t">Eine Geschichte, ein Foto, ein paar Worte: Daraus entsteht ein Buch für seine Familie, damit keine Erinnerung verloren geht.</p>
+      ${logo()}
+    </div>
+    <div class="right">
+      <div class="qr">${qr}</div>
+      <div class="scan">Mit der Handykamera scannen.<br>Ohne Anmeldung.</div>
+      ${C.collectUntil ? `<div class="until">Bis zum ${esc(C.collectUntil)}</div>` : ""}
+      <div class="url">${url.replace(/^https?:\/\//, "").replace(/\/$/, "").split("/").map(esc).join("/<br>")}</div>
+    </div>
+    ${MOUNTAIN.replace("<svg", '<svg class="hill"')}
+  </div>`;
+  const bogen = location.hash === "#bogen";
+  const sheet = document.getElementById("sheet");
+  if (bogen) {
+    document.body.classList.add("bogen");
+    document.getElementById("pageSize").textContent = "@page{size:297mm 210mm;margin:0}";
+    // Schnittmarken außerhalb der Karten, an jeder Schnittlinie
+    const xs = [8.5, 148.5, 288.5], ys = [6, 105, 204], L = 4, marks = [];
+    for (const x of xs) { marks.push(`<i class="crop" style="left:${x - .1}mm;top:${6 - L - 1}mm;width:.2mm;height:${L}mm"></i>`, `<i class="crop" style="left:${x - .1}mm;top:${204 + 1}mm;width:.2mm;height:${L}mm"></i>`); }
+    for (const y of ys) { marks.push(`<i class="crop" style="top:${y - .1}mm;left:${8.5 - L - 1}mm;height:.2mm;width:${L}mm"></i>`, `<i class="crop" style="top:${y - .1}mm;left:${288.5 + 1}mm;height:.2mm;width:${L}mm"></i>`); }
+    sheet.innerHTML = `<div class="grid">${card()}${card()}${card()}${card()}</div>${marks.join("")}`;
+    document.getElementById("hint").textContent = "Druckbogen A4 quer mit 4 Karten. Drucken mit Papierformat A4, Querformat, Skalierung 100 % (nicht „an Seite anpassen“), Hintergrundgrafiken an. Danach an den Strichen am Rand schneiden.";
+  } else {
+    document.body.classList.add("single");
+    sheet.innerHTML = card();
+    document.getElementById("hint").textContent = "Eine Karte A6 quer (14,8 × 10,5 cm). Für viele Karten am besten karte.html#bogen nehmen.";
+  }
   document.getElementById("print").addEventListener("click", () => window.print());
 }
 </script>
