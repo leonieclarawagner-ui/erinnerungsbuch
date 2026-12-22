@@ -20,22 +20,20 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .bogen .sheet{width:297mm;height:210mm}
 .bogen .grid{position:absolute;left:8.5mm;top:6mm;display:grid;grid-template-columns:var(--w) var(--w);grid-template-rows:var(--h) var(--h)}
 .crop{position:absolute;background:#9aa39f}
-.card{width:var(--w);height:var(--h);background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 43mm;gap:6mm;padding:10mm 10.5mm 9.5mm 11.5mm;
+.card{width:var(--w);height:var(--h);background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 43mm;gap:8mm;padding:12mm 13mm 12mm 14mm;
   color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Poppins,sans-serif}
-.single .card{padding:11mm 12mm 10mm 13mm}
+.single .card{padding:13mm 14mm 13mm 15mm}
 .card:not(.back)::before{content:"";position:absolute;inset:4.5mm;border:1.1mm solid var(--orange);border-radius:4mm;pointer-events:none}
-.card .left{display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
+.card .left{display:flex;flex-direction:column;justify-content:center;min-height:0;position:relative;z-index:1}
 .card .inmem{font-size:7.5pt;color:#8a938f;letter-spacing:.05em;margin:0}
-.card h1{font-family:Comfortaa,sans-serif;font-weight:400;font-size:20pt;line-height:1.05;color:var(--green);margin:.5mm 0 0}
+.card h1{font-family:Comfortaa,sans-serif;font-weight:400;font-size:21pt;line-height:1.05;color:var(--green);margin:.5mm 0 0}
 .card .dates{font-family:Comfortaa,sans-serif;color:var(--petrol);font-size:9pt;margin:1mm 0 0}
-.card .hand{font-family:Caveat,cursive;color:var(--orange);font-size:16pt;line-height:1;margin:2.5mm 0 2mm}
-.card p.t{font-size:9pt;line-height:1.45;margin:0 0 1.6mm;text-wrap:pretty}
+.card .hand{font-family:Caveat,cursive;color:var(--orange);font-size:17pt;line-height:1;margin:4mm 0 2.5mm}
+.card p.t{font-size:9.5pt;line-height:1.5;margin:0 0 2.2mm;text-wrap:pretty}
 .card p.t b{color:var(--green);font-weight:600}
-.card .contact{font-size:7pt;line-height:1.35;color:var(--green);margin:auto 0 2mm}
-.card .contact+.logo{margin-top:0}
 .card .logo{height:4.2mm;width:auto;margin-top:auto;display:block;align-self:flex-start}
-.card .right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;position:relative;z-index:1;text-align:center}
-.qr{background:#fff;border:.4mm solid var(--green);border-radius:4mm;padding:3mm;width:43mm}
+.card .right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;position:relative;z-index:1;text-align:center}
+.qr{background:#fff;padding:1.5mm;width:40mm}
 .qr svg{width:100%;height:auto;display:block}
 .scan{font-size:8.5pt;font-weight:600;color:var(--green);line-height:1.3}
 .until{font-size:8.5pt;background:var(--orange);color:#fff;border-radius:99px;padding:1mm 3.5mm;font-weight:600;white-space:nowrap}
@@ -48,6 +46,9 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .back .lines i{display:block;border-bottom:.3mm solid #b9c4bf;flex:1}
 .back .from{display:flex;gap:3mm;align-items:flex-end;font-size:8.5pt;color:var(--green);font-weight:600;height:10mm;margin:0}
 .back .from i{flex:1;border-bottom:.3mm solid #b9c4bf}
+.back .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;margin-top:4mm}
+.back .contact{font-size:7pt;color:var(--green);margin:0;line-height:1.3}
+.back .logo{height:3.6mm;width:auto;display:block}
 .back .foot{font-size:7.5pt;line-height:1.4;color:var(--muted);margin:0 0 4mm;text-wrap:pretty}
 .back .foot b{color:var(--green)}
 .sheet+.sheet{margin-top:0}
@@ -83,22 +84,21 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
       <h1>${esc(P.name)}</h1>
       ${P.dates ? `<p class="dates">${esc(P.dates)}</p>` : ""}
       <p class="hand">Weißt du noch?</p>
-      <p class="t">Jeder von uns trägt ein eigenes Stück von ${esc(first)} in sich. <b>Teile deine Erinnerung mit uns</b> und hilf uns, ${esc(first)} so vielfältig im Gedächtnis zu behalten, wie er war.</p>
-      <p class="t">Eine Geschichte, ein Foto, ein paar Worte: Daraus entsteht ein Buch für seine Familie, damit keine Erinnerung verloren geht.</p>
-      ${contact ? `<p class="contact">${esc(contact)}</p>` : ""}
-      ${logo()}
+      <p class="t"><b>Teile deine Erinnerung mit uns</b> und hilf uns, ${esc(first)} so vielfältig im Gedächtnis zu behalten, wie er war.</p>
+      <p class="t">Daraus entsteht ein Buch, damit keine Erinnerung verloren geht.</p>
     </div>
     <div class="right">
       <div class="qr">${qr}</div>
-      <div class="scan">Mit der Handykamera scannen.<br>Ohne Anmeldung.</div>
+      <div class="scan">Mit der Handykamera scannen</div>
       ${C.collectUntil ? `<div class="until">Bis zum ${esc(C.collectUntil)}</div>` : ""}
     </div>
   </div>`;
   const back = () => `<div class="card back">
     <p class="foot"><b>Du hast kein Smartphone, möchtest aber eine Erinnerung teilen?</b> Schreibe sie hier auf und gib die Karte der Person zurück, die sie dir gegeben hat.</p>
     <p class="bh">Meine Erinnerung an ${esc(first)}</p>
-    <div class="lines">${"<i></i>".repeat(6)}</div>
+    <div class="lines">${"<i></i>".repeat(5)}</div>
     <div class="from">Von <i></i></div>
+    <div class="bottom">${contact ? `<p class="contact">${esc(contact)}</p>` : "<span></span>"}${logo()}</div>
   </div>`;
   const bogen = location.hash === "#bogen";
   const sheet = document.getElementById("sheet");
