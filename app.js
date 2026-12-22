@@ -25,7 +25,7 @@
   $("pickHint").textContent = `Bis zu ${C.maxFiles} Fotos. Kurze Videos gehen auch.`;
 
   // ---------- Entwurf merken, falls die Seite versehentlich neu lädt ----------
-  const FIELDS = ["author", "relation", "contact", "body", "place"];
+  const FIELDS = ["author", "relation", "body", "place"];
   const save = () => { try { localStorage.setItem("mm_draft", JSON.stringify({ ...Object.fromEntries(FIELDS.map(f => [f, $(f).value])), chapterId, era, question })); } catch {} };
   try {
     const d = JSON.parse(localStorage.getItem("mm_draft") || "{}");
@@ -68,9 +68,9 @@
       go(5);
     }
   });
-  ["author", "relation", "contact"].forEach(id => $(id).addEventListener("keydown", e => {
+  ["author", "relation"].forEach(id => $(id).addEventListener("keydown", e => {
     if (e.key !== "Enter") return; e.preventDefault();
-    id === "author" ? $("relation").focus() : id === "relation" ? $("contact").focus() : document.querySelector("[data-next='1']").click();
+    id === "author" ? $("relation").focus() : document.querySelector("[data-next='1']").click();
   }));
 
   // ---------- Thema ----------
@@ -197,10 +197,7 @@
         title: body && question ? question : null, body: body || null,
         year: when() || null, place: $("place").value.trim() || null, media,
       };
-      const contact = $("contact").value.trim();
-      let { error } = await db().from("entries").insert(contact ? { ...row, contact } : row);
-      // Falls die Datenbank das Kontaktfeld (noch) nicht kennt: ohne Kontakt speichern, damit nichts verloren geht
-      if (error && contact) ({ error } = await db().from("entries").insert(row));
+      const { error } = await db().from("entries").insert(row);
       if (error) throw new Error("Das Speichern hat nicht geklappt. Bitte tippe noch einmal auf „Erinnerung abschicken“.");
       progress("Fertig", 1);
       files.forEach(f => URL.revokeObjectURL(f.url)); files = [];

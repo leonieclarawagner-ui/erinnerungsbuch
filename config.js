@@ -36,7 +36,7 @@ window.MM_CONFIG = {
     "Was hat er immer gesagt?",
     "Ein Moment, über den ihr gelacht habt?",
     "Was hast du von ihm gelernt?",
-    "Wobei hast du ihn zuletzt erlebt?",
+    "Welcher Moment mit ihm macht dich heute noch froh?",
     "Wofür möchtest du Danke sagen?",
   ],
 

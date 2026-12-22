@@ -14,11 +14,8 @@ create table if not exists public.entries (
   year text check (char_length(year) <= 20),
   place text check (char_length(place) <= 80),
   media jsonb not null default '[]'::jsonb check (jsonb_typeof(media) = 'array' and jsonb_array_length(media) <= 8),
-  hidden boolean not null default false,
-  contact text check (char_length(contact) <= 120)
+  hidden boolean not null default false
 );
--- Für bereits angelegte Datenbanken:
-alter table public.entries add column if not exists contact text check (char_length(contact) <= 120);
 
 alter table public.entries enable row level security;
 
