@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <style>
 /* Groß, klar, eine Frage pro Bildschirm: gemacht auch für ältere Gäste */
 body{font-size:19px;line-height:1.55}
@@ -41,6 +41,17 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .steps svg{flex:none;width:30px;height:30px;margin-top:1px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .steps b{color:var(--green)}
 .how .nav{padding-top:20px}
+.relax{background:#fff;border-left:5px solid var(--orange);border-radius:0 16px 16px 0;padding:12px 16px;color:var(--green);font-weight:600;margin:-8px 0 18px}
+.saved{background:#e7f1ec;border:2px solid var(--green);color:var(--green);border-radius:16px;padding:12px 16px;font-weight:600;margin:0 0 16px}
+.tiles button .chk{display:none}
+.tiles button.isdone{border-color:var(--green);background:#f1f7f3}
+.tiles button.isdone .chk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-size:17px;margin-right:8px;vertical-align:-4px}
+.tiles button.isdone small{color:var(--green)}
+.ask{font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(22px,5.6vw,27px)!important;line-height:1.35;color:var(--green);text-wrap:pretty}
+.photos{margin-top:22px;padding-top:16px;border-top:1px solid var(--grey)}
+.pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick.sm{min-height:104px;font-size:17px;border-width:2px;border-style:solid;padding:12px}
+.pick.sm svg{width:34px;height:34px}
 .howto{background:#fff;border:2px solid var(--grey);border-radius:16px;padding:12px 16px;font-size:17px;color:var(--ink);margin:22px auto 0;max-width:34ch;text-wrap:pretty}
 .howto b{color:var(--green)}
 .note{font-size:16px;color:var(--muted);text-align:center;margin:22px auto 0;max-width:34ch}
@@ -129,9 +140,8 @@ input.small{font-size:18px;padding:12px 16px}
   </section>
 
   <section class="screen" data-s="1" hidden>
-    <p class="stepno">Schritt 1 von 4</p>
     <h2>Wie heißt du?</h2>
-    <p class="lead">Dein Name steht im Buch unter deiner Erinnerung.</p>
+    <p class="lead">Dein Name steht im Buch unter deinen Erinnerungen. Du gibst ihn nur einmal ein.</p>
     <label class="f" for="author">Dein Name</label>
     <input type="text" id="author" maxlength="80" autocomplete="name" enterkeyhint="next">
     <label class="f" for="relation">Woher kennt ihr euch? <small>(freiwillig)</small></label>
@@ -141,80 +151,71 @@ input.small{font-size:18px;padding:12px 16px}
   </section>
 
   <section class="screen" data-s="2" hidden>
-    <p class="stepno">Schritt 2 von 4</p>
-    <h2 id="topicH">Womit möchtest du anfangen?</h2>
-    <p class="lead">Wähle <b>ein</b> Thema für diese Erinnerung. Danach kannst du weitere Erinnerungen zu anderen Themen aufschreiben.</p>
+    <p class="saved" id="saved" role="status" hidden></p>
+    <h2 id="listH">Worüber möchtest du erzählen?</h2>
+    <p class="lead" id="listLead">Tippe ein Thema an und erzähl davon. Danach kommst du hierher zurück und kannst das nächste wählen.</p>
+    <p class="relax">Such dir aus, was dir liegt. Du musst nicht alles beantworten.</p>
     <div class="tiles" id="tiles"></div>
-    <div class="nav"><button class="back" type="button" data-go="1">Zurück</button></div>
+    <div class="nav"><button class="btn big" type="button" id="doneBtn" hidden>Ich bin fertig</button><button class="back" type="button" data-go="1">Zurück</button></div>
   </section>
 
   <section class="screen" data-s="3" hidden>
-    <p class="stepno">Schritt 3 von 4</p>
-    <h2>Erzähl davon</h2>
+    <p class="stepno" id="topicLabel"></p>
+    <h2 class="ask" id="ask"></h2>
     <p class="prompt" id="prompt" hidden></p>
     <label class="f sr" for="body">Deine Erinnerung</label>
-    <textarea id="body" maxlength="6000" placeholder="Ich weiß noch, wie …"></textarea>
-    <p class="tip" style="margin-top:6px">Bitte hier nur <b>eine</b> Erinnerung. Weitere kannst du danach aufschreiben.</p>
+    <textarea id="body" maxlength="8000"></textarea>
+    <p class="tip" style="margin-top:8px"><b>Erzähl gern ausführlich:</b> Was ist passiert, wer war dabei, was hat <span data-first></span> gesagt? Jede Kleinigkeit macht das Buch lebendiger.</p>
+    <p class="tip">Tipp: Statt zu tippen kannst du auf das Mikrofon in der Tastatur drücken und einfach sprechen.</p>
     <button class="helpbtn" type="button" id="helpBtn" aria-expanded="false">Ich brauche Hilfe beim Erinnern</button>
     <div id="helpBox" hidden>
       <p class="tip" style="margin-top:4px">Tippe auf eine Frage, die dich anspricht.</p>
       <div class="qs" id="qs"></div>
     </div>
-    <p class="tip">Tipp: Statt zu tippen kannst du auf das Mikrofon in der Tastatur drücken und einfach sprechen.</p>
+
+    <div class="photos">
+      <p class="whenq">Fotos dazu? <small>(freiwillig)</small></p>
+      <div class="pickrow">
+        <label class="pick sm" for="camera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          <span id="camLabel">Foto aufnehmen</span>
+        </label>
+        <label class="pick sm" for="files">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <span id="pickLabel">Aus dem Handy wählen</span>
+        </label>
+      </div>
+      <p class="tip" id="pickHint"></p>
+      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="files" accept="image/*,video/*" multiple hidden>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
     <div class="when">
       <p class="whenq">Wann war das ungefähr? <small>(freiwillig)</small></p>
       <div class="eras" id="decades"></div>
       <label class="whenq" for="place">Wo? <small>(freiwillig)</small></label>
       <input type="text" id="place" class="small" maxlength="80" placeholder="z. B. am Gardasee">
     </div>
-    <p class="err" data-err></p>
-    <div class="nav"><button class="btn big" type="button" data-next="3">Weiter</button><button class="back" type="button" data-go="2">Zurück</button></div>
-  </section>
-
-  <section class="screen" data-s="4" hidden>
-    <p class="stepno">Schritt 4 von 4</p>
-    <h2>Hast du Fotos dazu?</h2>
-    <p class="lead">Das ist freiwillig. Du kannst mehrere Fotos auf einmal auswählen. Auch ein altes Papierfoto, eine Zeichnung, einen Brief oder eine Karte kannst du einfach mit der Handykamera abfotografieren.</p>
-    <label class="pick" for="camera">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
-      <span id="camLabel">Mit der Kamera fotografieren</span>
-      <small>Für Papierfotos, Zeichnungen, Briefe</small>
-    </label>
-    <input type="file" id="camera" accept="image/*" capture="environment" hidden>
-    <label class="pick alt" for="files">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-      <span id="pickLabel">Fotos aus dem Handy auswählen</span>
-      <small id="pickHint"></small>
-    </label>
-    <input type="file" id="files" accept="image/*,video/*" multiple hidden>
-    <div class="thumbs" id="thumbs"></div>
-    <p class="err" data-err></p>
-    <div class="nav"><button class="btn big" type="button" data-next="4" id="photoNext">Ohne Foto weiter</button><button class="back" type="button" data-go="3">Zurück</button></div>
-  </section>
-
-  <section class="screen" data-s="5" hidden>
-    <h2>Alles richtig?</h2>
-    <p class="lead">So kommt deine Erinnerung ins Buch.</p>
-    <div class="summary" id="summary"></div>
     <p class="err" data-err id="sendErr" role="alert"></p>
-    <div class="sending" id="sending" hidden><span id="sendText">Wird gesendet …</span><div class="meter"><i id="meter"></i></div></div>
-    <div class="nav" id="sendNav"><button class="btn big" type="button" id="send">Erinnerung abschicken</button><button class="back" type="button" data-go="4">Zurück und ändern</button></div>
-    <p class="privacy">Deine Erinnerung ist nicht öffentlich. Sie ist nur für die Familie und für das Erinnerungsbuch bestimmt.</p>
+    <div class="sending" id="sending" hidden><span id="sendText">Wird gespeichert …</span><div class="meter"><i id="meter"></i></div></div>
+    <div class="nav" id="sendNav"><button class="btn big" type="button" id="send">Speichern</button><button class="back" type="button" data-go="2">Zurück zur Liste</button></div>
+    <p class="privacy">Nur die Familie sieht, was du schreibst. Es ist nicht öffentlich.</p>
   </section>
 
   <section class="screen done" data-s="6" hidden>
     <div id="doneIcon"></div>
     <h2>Danke dir.</h2>
-    <p class="lead">Deine Erinnerung ist angekommen und wird ein Teil des Buchs.</p>
-    <p class="lead" style="color:var(--ink)"><b>Fällt dir noch etwas ein?</b> Du kannst so viele Erinnerungen aufschreiben, wie du möchtest, auch später von zu Hause aus.</p>
+    <p class="lead" id="doneLead">Deine Erinnerungen sind angekommen und werden ein Teil des Buchs.</p>
+    <p class="lead" style="color:var(--ink)"><b>Fällt dir später noch etwas ein?</b> Scanne einfach noch einmal den Code auf der Karte, auch von zu Hause aus.</p>
     <p class="note" id="untilDone"></p>
-    <div class="nav"><button class="btn big" type="button" id="again">Noch eine Erinnerung aufschreiben</button><button class="btn big ghost" type="button" id="finish">Fertig</button></div>
+    <div class="nav"><button class="btn big ghost" type="button" data-go="2">Doch noch etwas ergänzen</button></div>
   </section>
 
   <section class="screen how" data-s="7" hidden>
     <h2>So funktioniert’s</h2>
     <ul class="steps">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg><span><b>Schreib eine Erinnerung auf</b>, gern mit Foto. Danach kannst du die nächste aufschreiben.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg><span><b>Wähle ein Thema</b> und erzähl davon, gern mit Foto. Danach kommst du zurück zur Liste und kannst das nächste wählen.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Nur die Familie</b> sieht, was du schreibst.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Bis zum <span id="untilHow"></span></b> hast du Zeit, auch in Ruhe zu Hause.</span></li>
     </ul>
@@ -223,9 +224,9 @@ input.small{font-size:18px;padding:12px 16px}
 </div>
 
 
-<script src="config.js?v=15"></script>
+<script src="config.js?v=16"></script>
 <script src="vendor/supabase.js"></script>
-<script src="common.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="common.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

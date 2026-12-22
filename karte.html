@@ -6,7 +6,7 @@
 <title>Karte für die Gäste · mount memory</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <style>
 /* Zwei Varianten:
    karte.html        eine Karte A6 quer (148 x 105 mm), z. B. für die Druckerei
@@ -31,6 +31,8 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .card .hand{font-family:Caveat,cursive;color:var(--orange);font-size:16pt;line-height:1;margin:2.5mm 0 2mm}
 .card p.t{font-size:9pt;line-height:1.45;margin:0 0 1.6mm;text-wrap:pretty}
 .card p.t b{color:var(--green);font-weight:600}
+.card .contact{font-size:7pt;line-height:1.35;color:var(--green);margin:auto 0 2mm}
+.card .contact+.logo{margin-top:0}
 .card .logo{height:4.2mm;width:auto;margin-top:auto;display:block;align-self:flex-start}
 .card .right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;position:relative;z-index:1;text-align:center}
 .qr{background:#fff;border:.4mm solid var(--green);border-radius:4mm;padding:3mm;width:43mm}
@@ -63,9 +65,9 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
 <div class="sheet" id="sheet"></div>
 <div class="sheet" id="sheet2"></div>
-<script src="config.js?v=15"></script>
+<script src="config.js?v=16"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="common.js?v=15"></script>
+<script src="common.js?v=16"></script>
 <script>
 {
   const { C, MOUNTAIN, logo, esc } = MM, P = C.person;
@@ -73,6 +75,8 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
   const url = C.siteUrl || new URL(".", location.href).href;
   const q = qrcode(0, "M"); q.addData(url); q.make();
   const qr = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  // Kontaktzeile nur beim Erzeugen der Druckdatei, per Adresszusatz ?kontakt=..., nicht in der öffentlichen Seite gespeichert
+  const contact = new URLSearchParams(location.search).get("kontakt") || "";
   const card = () => `<div class="card">
     <div class="left">
       <p class="inmem">In Erinnerung an</p>
@@ -81,6 +85,7 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
       <p class="hand">Weißt du noch?</p>
       <p class="t">Jeder von uns trägt ein eigenes Stück von ${esc(first)} in sich. <b>Teile deine Erinnerung mit uns</b> und hilf uns, ${esc(first)} so vielfältig im Gedächtnis zu behalten, wie er war.</p>
       <p class="t">Eine Geschichte, ein Foto, ein paar Worte: Daraus entsteht ein Buch für seine Familie, damit keine Erinnerung verloren geht.</p>
+      ${contact ? `<p class="contact">${esc(contact)}</p>` : ""}
       ${logo()}
     </div>
     <div class="right">

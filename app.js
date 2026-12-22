@@ -22,31 +22,40 @@
   }
   document.title = `Erinnerungen an ${P.name} · mount memory`;
   if (!configured()) $("testmode").hidden = false;
-  $("pickHint").textContent = `Bis zu ${C.maxFiles} Fotos. Kurze Videos gehen auch.`;
+  $("pickHint").textContent = `Bis zu ${C.maxFiles} Fotos. Auch ein altes Papierfoto, eine Zeichnung oder einen Brief kannst du einfach abfotografieren.`;
 
-  // ---------- Entwurf merken, falls die Seite versehentlich neu lädt ----------
-  const FIELDS = ["author", "relation", "body", "place"];
-  const save = () => { try { localStorage.setItem("mm_draft", JSON.stringify({ ...Object.fromEntries(FIELDS.map(f => [f, $(f).value])), chapterId, era, question })); } catch {} };
-  try {
-    const d = JSON.parse(localStorage.getItem("mm_draft") || "{}");
-    FIELDS.forEach(f => { if (d[f]) $(f).value = d[f]; });
-    ({ chapterId = null, era = null, question = null } = d);
-  } catch {}
-  FIELDS.forEach(f => $(f).addEventListener("input", save));
+  // ---------- Gemerkt auf diesem Handy: Name, Entwürfe je Thema, gespeicherte Themen ----------
+  const store = {
+    get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  };
+  const me = store.get("mm_me", {});
+  if (me.author) $("author").value = me.author;
+  if (me.relation) $("relation").value = me.relation;
+  ["author", "relation"].forEach(f => $(f).addEventListener("input", () => store.set("mm_me", { author: $("author").value, relation: $("relation").value })));
+  const doneMap = () => store.get("mm_done", {});        // { thema: Anzahl gespeicherter Beiträge }
+  const drafts = () => store.get("mm_drafts", {});        // { thema: { body, place, era, question } }
+  const saveDraft = () => {
+    if (!chapterId) return;
+    const d = drafts(); d[chapterId] = { body: $("body").value, place: $("place").value, era, question }; store.set("mm_drafts", d);
+  };
+  ["body", "place"].forEach(f => $(f).addEventListener("input", saveDraft));
+  let justSaved = null, filesTopic = null;
 
-  // ---------- Schritte ----------
+  // ---------- Bildschirme ----------
+  const screenOf = n => document.querySelector(`.screen[data-s="${n}"]`);
   function show(n) {
-    if (n >= 2 && n <= 5 && !$("author").value.trim()) n = 1;
-    if (n >= 3 && n <= 5 && !chapterId) n = 2;
-    if (n === LAST && cur !== 5 && cur !== LAST) n = 0;
+    if (!screenOf(n)) n = 0;
+    if ((n === 2 || n === 3) && !$("author").value.trim()) n = 1;
+    if (n === 3 && !chapterId) n = 2;
+    if (n === LAST && !Object.keys(doneMap()).length) n = 0;
+    if (cur === 3 && n !== 3) saveDraft();
     cur = n;
     screens.forEach(s => s.hidden = +s.dataset.s !== n);
-    $("dots").innerHTML = n >= 1 && n <= 5 ? [1, 2, 3, 4].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("") : "";
-    screens[n].querySelectorAll("[data-err]").forEach(e => e.textContent = "");
-    if (n === 2) { drawTiles(); $("topicH").textContent = sentCount() ? "Worum geht es diesmal?" : "Womit möchtest du anfangen?"; }
-    if (n === 3) { drawQuestions(); drawDecades(); }
-    if (n === 4) drawThumbs();
-    if (n === 5) drawSummary();
+    $("dots").innerHTML = "";
+    screenOf(n).querySelectorAll("[data-err]").forEach(e => e.textContent = "");
+    if (n === 2) drawList();
+    if (n === 3) openTopic();
     scrollTo(0, 0);
   }
   // Der Zurück-Knopf des Handys geht einen Schritt zurück, statt die Seite zu verlassen
@@ -57,32 +66,53 @@
   addEventListener("hashchange", () => show(+(location.hash.match(/schritt-(\d)/)?.[1] || 0)));
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) go(+g.dataset.go); });
 
-  const err = msg => { const el = screens[cur].querySelector("[data-err]"); if (el) el.textContent = msg; };
+  const err = msg => { const el = screenOf(cur).querySelector("[data-err]"); if (el) el.textContent = msg; };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-next]"); if (!b) return;
-    const s = b.dataset.next;
-    if (s === "1") { if (!$("author").value.trim()) { err("Bitte schreib deinen Namen in das Feld."); $("author").focus(); return; } go(2); }
-    if (s === "3") go(4);
-    if (s === "4") {
-      if (!$("body").value.trim() && !files.length) { err("Bitte wähle ein Foto aus oder tippe auf „Zurück“ und schreib ein paar Worte."); return; }
-      go(5);
-    }
+    if (!$("author").value.trim()) { err("Bitte schreib deinen Namen in das Feld."); $("author").focus(); return; }
+    go(2);
   });
   ["author", "relation"].forEach(id => $(id).addEventListener("keydown", e => {
     if (e.key !== "Enter") return; e.preventDefault();
     id === "author" ? $("relation").focus() : document.querySelector("[data-next='1']").click();
   }));
 
-  const sentCount = () => { try { return +sessionStorage.getItem("mm_sent") || 0; } catch { return 0; } };
-  // ---------- Thema ----------
-  function drawTiles() {
-    $("tiles").innerHTML = C.chapters.map(c => `<button type="button" data-ch="${esc(c.id)}" aria-pressed="${c.id === chapterId}">${esc(c.label || c.title)}${c.hint ? `<small>${esc(c.hint)}</small>` : ""}</button>`).join("");
+  // ---------- Themenliste: Mittelpunkt, mit Haken für Gespeichertes ----------
+  function drawList() {
+    const dm = doneMap(), n = Object.values(dm).reduce((a, b) => a + b, 0);
+    $("tiles").innerHTML = C.chapters.map(c => {
+      const k = dm[c.id] || 0;
+      const sub = k ? (k === 1 ? "Gespeichert. Antippen, um noch etwas zu ergänzen." : `${k} Erinnerungen gespeichert. Antippen für noch eine.`) : (c.hint || "");
+      return `<button type="button" data-ch="${esc(c.id)}" class="${k ? "isdone" : ""}"><span><span class="chk" aria-hidden="true">✓</span>${esc(c.label || c.title)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+    }).join("");
+    $("doneBtn").hidden = !n;
+    $("listH").textContent = n ? "Worüber möchtest du noch erzählen?" : "Worüber möchtest du erzählen?";
+    $("listLead").hidden = !!n;
+    if (justSaved) {
+      $("saved").textContent = `Gespeichert, danke! Du kannst ein weiteres Thema wählen oder unten auf „Ich bin fertig“ tippen.`;
+      $("saved").hidden = false; justSaved = null;
+    } else $("saved").hidden = true;
   }
   $("tiles").addEventListener("click", e => {
     const b = e.target.closest("[data-ch]"); if (!b) return;
-    if (chapterId !== b.dataset.ch) question = null;
-    chapterId = b.dataset.ch; save(); drawTiles(); setTimeout(() => go(3), 180);
+    chapterId = b.dataset.ch; store.set("mm_topic", chapterId); go(3);
   });
+  $("doneBtn").addEventListener("click", () => go(LAST));
+  chapterId = store.get("mm_topic", null);
+
+  // ---------- Schreibseite ----------
+  function openTopic() {
+    const c = chapter(chapterId), d = drafts()[chapterId] || {};
+    if (filesTopic !== chapterId) { files.forEach(f => URL.revokeObjectURL(f.url)); files = []; filesTopic = chapterId; }
+    $("topicLabel").textContent = c.label || c.title;
+    $("ask").textContent = c.ask || c.q || "Erzähl davon.";
+    $("body").placeholder = c.ex || "Ich weiß noch, wie …";
+    $("body").value = d.body || ""; $("place").value = d.place || "";
+    era = d.era || null; question = d.question || null;
+    $("helpBox").hidden = true; $("helpBtn").setAttribute("aria-expanded", "false"); $("helpBtn").textContent = "Ich brauche Hilfe beim Erinnern";
+    $("sendErr").textContent = "";
+    drawQuestions(); drawDecades(); drawThumbs();
+  }
 
   // ---------- Hilfe beim Erinnern: Fragen erst auf Wunsch ----------
   function drawQuestions() {
@@ -97,7 +127,7 @@
   });
   $("qs").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    question = b.textContent; save(); drawQuestions();
+    question = b.textContent; saveDraft(); drawQuestions();
     $("helpBox").hidden = true; $("helpBtn").setAttribute("aria-expanded", "false"); $("helpBtn").textContent = "Andere Frage wählen";
     $("prompt").scrollIntoView({ block: "start", behavior: "smooth" }); $("body").focus({ preventScroll: true });
   });
@@ -111,7 +141,7 @@
   }
   $("decades").addEventListener("click", e => {
     const b = e.target.closest("[data-era]"); if (!b) return;
-    era = era === b.dataset.era ? null : b.dataset.era; save(); drawDecades();
+    era = era === b.dataset.era ? null : b.dataset.era; saveDraft(); drawDecades();
   });
   const when = () => era && era !== "?" ? era.replace(/^(\d{4})er$/, "$1er Jahre") : "";
 
@@ -120,14 +150,13 @@
     $("thumbs").innerHTML = files.map((f, i) => `<div class="thumb">${f.kind === "video"
       ? `<video src="${f.url}" muted playsinline preload="metadata"></video><span class="tag">Video</span>`
       : `<img src="${f.url}" alt="">`}<button type="button" data-rm="${i}">Entfernen</button></div>`).join("");
-    $("pickLabel").textContent = files.length ? "Weitere Fotos auswählen" : "Fotos aus dem Handy auswählen";
-    $("camLabel").textContent = files.length ? "Noch ein Foto aufnehmen" : "Mit der Kamera fotografieren";
-    $("photoNext").textContent = files.length ? "Weiter" : "Ohne Foto weiter";
+    $("pickLabel").textContent = files.length ? "Weitere auswählen" : "Aus dem Handy wählen";
+    $("camLabel").textContent = files.length ? "Noch ein Foto" : "Foto aufnehmen";
   }
   function addFiles(list) {
     let msg = "";
     for (const file of list) {
-      if (files.length >= C.maxFiles) { msg = `Es passen höchstens ${C.maxFiles} Fotos zu einer Erinnerung. Teile die anderen gern als nächste Erinnerung.`; break; }
+      if (files.length >= C.maxFiles) { msg = `Es passen höchstens ${C.maxFiles} Fotos zu einer Erinnerung. Die anderen kannst du nach dem Speichern als weitere Erinnerung hinzufügen.`; break; }
       const kind = file.type.startsWith("video/") ? "video" : file.type.startsWith("image/") || /\.(heic|heif)$/i.test(file.name) ? "image" : null;
       if (!kind) { msg = "Diese Datei ist kein Foto oder Video."; continue; }
       if (kind === "video" && file.size > C.maxVideoMB * 1048576) { msg = "Dieses Video ist leider zu lang. Bitte nimm ein kürzeres (etwa 1 Minute)."; continue; }
@@ -140,16 +169,6 @@
     const i = e.target.closest("[data-rm]")?.dataset.rm; if (i == null) return;
     URL.revokeObjectURL(files[i].url); files.splice(+i, 1); drawThumbs();
   });
-
-  // ---------- Zusammenfassung ----------
-  function drawSummary() {
-    const rows = [["Von", [$("author").value.trim(), $("relation").value.trim()].filter(Boolean).join(", ")],
-      ["Thema", chapter(chapterId).label || chapter(chapterId).title],
-      ["Erinnerung", $("body").value.trim() || "(nur Fotos)"],
-      ["Wann und wo", [when(), $("place").value.trim()].filter(Boolean).join(", ")],
-      ["Fotos und Videos", files.length ? `${files.length} ausgewählt` : "keine"]];
-    $("summary").innerHTML = rows.filter(r => r[1]).map(([k, v]) => `<div><b>${k}</b><span class="${k === "Erinnerung" ? "text" : ""}">${esc(v)}</span></div>`).join("");
-  }
 
   // ---------- Senden ----------
   // Fotos für den Druck: lange Kante bis 3200 px (reicht ganzseitig im 21 x 28 Buch).
@@ -170,10 +189,13 @@
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const progress = (t, f) => { $("sendText").textContent = t; $("meter").style.width = Math.round(f * 100) + "%"; };
 
+  let busy = false;
   $("send").addEventListener("click", async () => {
+    if (busy) return;
     $("sendErr").textContent = "";
+    if (!$("body").value.trim() && !files.length) { $("sendErr").textContent = "Bitte schreib ein paar Worte oder füge ein Foto hinzu."; return; }
     if (!configured()) { $("sendErr").textContent = "Testmodus: Es wird nichts gespeichert."; return; }
-    $("sendNav").hidden = true; $("sending").hidden = false;
+    busy = true; $("sendNav").hidden = true; $("sending").hidden = false;
     try {
       const media = [], steps = files.length + 1;
       for (let i = 0; i < files.length; i++) {
@@ -182,13 +204,13 @@
         let blob = f.file, type = f.file.type || "application/octet-stream", ext = "bin", w = 0, h = 0;
         if (f.kind === "image" && type !== "image/gif") {
           const r = await shrink(f.file);
-          if (!r) throw new Error("Ein Foto ließ sich nicht öffnen. Tippe auf „Zurück und ändern“ und nimm ein anderes Foto.");
+          if (!r) throw new Error("Ein Foto ließ sich nicht öffnen. Bitte entferne es und nimm ein anderes Foto.");
           ({ blob, w, h } = r); type = "image/jpeg"; ext = "jpg";
         } else if (type === "image/gif") ext = "gif";
         if (f.kind === "video") ext = type === "video/quicktime" ? "mov" : type === "video/webm" ? "webm" : "mp4";
         const path = `${new Date().toISOString().slice(0, 10)}/${uid()}.${ext}`;
         const { error } = await db().storage.from(C.bucket).upload(path, blob, { contentType: type, upsert: false });
-        if (error) throw new Error("Das Senden hat nicht geklappt. Vielleicht ist das Internet gerade schwach. Bitte tippe noch einmal auf „Erinnerung abschicken“.");
+        if (error) throw new Error("Das Senden hat nicht geklappt. Vielleicht ist das Internet gerade schwach. Bitte tippe noch einmal auf „Speichern“.");
         media.push({ path, kind: f.kind, w, h });
       }
       progress("Fast fertig …", (steps - 1) / steps);
@@ -199,18 +221,17 @@
         year: when() || null, place: $("place").value.trim() || null, media,
       };
       const { error } = await db().from("entries").insert(row);
-      if (error) throw new Error("Das Speichern hat nicht geklappt. Bitte tippe noch einmal auf „Erinnerung abschicken“.");
+      if (error) throw new Error("Das Speichern hat nicht geklappt. Bitte tippe noch einmal auf „Speichern“.");
       progress("Fertig", 1);
-      try { sessionStorage.setItem("mm_sent", sentCount() + 1); } catch {}
+      const dm = doneMap(); dm[chapterId] = (dm[chapterId] || 0) + 1; store.set("mm_done", dm);
+      const d = drafts(); delete d[chapterId]; store.set("mm_drafts", d);
       files.forEach(f => URL.revokeObjectURL(f.url)); files = [];
-      ["body", "place"].forEach(id => $(id).value = ""); chapterId = null; era = null; question = null; save();
-      go(LAST);
+      ["body", "place"].forEach(id => $(id).value = ""); chapterId = null; era = null; question = null; store.set("mm_topic", null);
+      justSaved = true; cur = 2; go(2);
     } catch (e) {
       $("sendErr").textContent = e.message;
-    } finally { $("sendNav").hidden = false; $("sending").hidden = true; }
+    } finally { busy = false; $("sendNav").hidden = false; $("sending").hidden = true; }
   });
-  $("again").addEventListener("click", () => go(2));
-  $("finish").addEventListener("click", () => go(0));
 
   show(+(location.hash.match(/schritt-(\d)/)?.[1] || 0));
 }
