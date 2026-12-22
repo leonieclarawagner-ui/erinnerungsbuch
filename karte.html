@@ -6,7 +6,7 @@
 <title>Karte für die Gäste · mount memory</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <style>
 /* Zwei Varianten:
    karte.html        eine Karte A6 quer (148 x 105 mm), z. B. für die Druckerei
@@ -43,9 +43,9 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .back .bh .hand{font-size:15pt;margin:0 0 0 2mm;display:inline}
 .back .lines{flex:1;display:flex;flex-direction:column;margin:0 0 0}
 .back .lines i{display:block;border-bottom:.3mm solid #b9c4bf;flex:1}
-.back .from{display:flex;gap:3mm;align-items:flex-end;font-size:8.5pt;color:var(--green);font-weight:600;height:10mm;margin:0 0 4mm}
+.back .from{display:flex;gap:3mm;align-items:flex-end;font-size:8.5pt;color:var(--green);font-weight:600;height:10mm;margin:0}
 .back .from i{flex:1;border-bottom:.3mm solid #b9c4bf}
-.back .foot{font-size:7.5pt;line-height:1.4;color:var(--muted);margin:0;text-wrap:pretty}
+.back .foot{font-size:7.5pt;line-height:1.4;color:var(--muted);margin:0 0 4mm;text-wrap:pretty}
 .back .foot b{color:var(--green)}
 .sheet+.sheet{margin-top:0}
 @page{size:148mm 105mm;margin:0}
@@ -62,9 +62,9 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
 <div class="sheet" id="sheet"></div>
 <div class="sheet" id="sheet2"></div>
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="common.js?v=9"></script>
+<script src="common.js?v=10"></script>
 <script>
 {
   const { C, MOUNTAIN, logo, esc } = MM, P = C.person;
@@ -89,10 +89,10 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
     </div>
   </div>`;
   const back = () => `<div class="card back">
+    <p class="foot"><b>Du hast kein Smartphone, möchtest aber eine Erinnerung teilen?</b> Schreibe sie hier auf und gib die Karte der Person zurück, die sie dir gegeben hat.</p>
     <p class="bh">Meine Erinnerung an ${esc(first)}</p>
     <div class="lines">${"<i></i>".repeat(6)}</div>
     <div class="from">Von <i></i></div>
-    <p class="foot"><b>Du hast kein Smartphone, möchtest aber eine Erinnerung teilen?</b> Schreibe sie hier auf und gib die Karte der Person zurück, die sie dir gegeben hat.</p>
   </div>`;
   const bogen = location.hash === "#bogen";
   const sheet = document.getElementById("sheet");
