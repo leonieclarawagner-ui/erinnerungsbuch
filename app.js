@@ -17,7 +17,7 @@
   $("startBtn").textContent = "Eine Erinnerung aufschreiben";
   if (C.collectUntil) {
     const until = C.collectUntil.replace(" ", "\u00a0");
-    $("untilNote").textContent = `Du kannst bis zum ${until} etwas teilen. Danach entsteht daraus das Buch.`;
+    $("untilHow").textContent = until;
     $("untilDone").textContent = `Gesammelt wird bis zum ${until}. Danach entsteht das Buch.`;
   }
   document.title = `Erinnerungen an ${P.name} · mount memory`;

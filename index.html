@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <style>
 /* Groß, klar, eine Frage pro Bildschirm: gemacht auch für ältere Gäste */
 body{font-size:19px;line-height:1.55}
@@ -36,6 +36,10 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .welcome .hand{margin-top:14px}
 .welcome h1{margin-top:2px}
 .inmem{font-size:15px;color:#8a938f;letter-spacing:.04em;margin:0}
+.steps{list-style:none;counter-reset:st;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:st;position:relative;padding:14px 16px 14px 62px;background:#fff;border-radius:18px;border:2px solid var(--grey);line-height:1.45}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:600;display:grid;place-items:center;font-size:18px}
+.steps b{color:var(--green)}
 .howto{background:#fff;border:2px solid var(--grey);border-radius:16px;padding:12px 16px;font-size:17px;color:var(--ink);margin:22px auto 0;max-width:34ch;text-wrap:pretty}
 .howto b{color:var(--green)}
 .note{font-size:16px;color:var(--muted);text-align:center;margin:22px auto 0;max-width:34ch}
@@ -119,10 +123,8 @@ input.small{font-size:18px;padding:12px 16px}
     <p class="quote" id="quote" hidden></p>
     <p class="lead">Schön, dass du hier bist. Wir sammeln Erinnerungen an <span data-first></span> und machen daraus ein Buch für seine Familie.</p>
     <p class="lead soft">Was ist dir von <span data-first></span> geblieben? Jede Erinnerung zählt, auch eine ganz kleine.</p>
-    <p class="howto"><b>So geht’s:</b> Schreib eine Erinnerung nach der anderen. Nach jeder kannst du gleich die nächste aufschreiben, so viele du möchtest.</p>
-    <p class="note">Nur für die Familie, nicht öffentlich.<br><span id="untilNote"></span></p>
     <p class="testmode" id="testmode" hidden>Testmodus: noch nicht mit der Datenbank verbunden. Es wird nichts gespeichert.</p>
-    <div class="nav"><button class="btn big" type="button" data-go="1" id="startBtn">Erinnerung teilen</button></div>
+    <div class="nav"><button class="btn big" type="button" data-go="7" id="startBtn">Erinnerung teilen</button></div>
   </section>
 
   <section class="screen" data-s="1" hidden>
@@ -134,7 +136,7 @@ input.small{font-size:18px;padding:12px 16px}
     <label class="f" for="relation">Woher kennt ihr euch? <small>(freiwillig)</small></label>
     <input type="text" id="relation" maxlength="80" placeholder="z. B. Nachbarin, Kollege, Enkel" enterkeyhint="next">
     <p class="err" data-err></p>
-    <div class="nav"><button class="btn big" type="button" data-next="1">Weiter</button><button class="back" type="button" data-go="0">Zurück</button></div>
+    <div class="nav"><button class="btn big" type="button" data-next="1">Weiter</button><button class="back" type="button" data-go="7">Zurück</button></div>
   </section>
 
   <section class="screen" data-s="2" hidden>
@@ -207,12 +209,23 @@ input.small{font-size:18px;padding:12px 16px}
     <p class="note" id="untilDone"></p>
     <div class="nav"><button class="btn big" type="button" id="again">Noch eine Erinnerung aufschreiben</button><button class="btn big ghost" type="button" id="finish">Fertig</button></div>
   </section>
+
+  <section class="screen how" data-s="7" hidden>
+    <h2>So funktioniert’s</h2>
+    <ol class="steps">
+      <li><b>Du schreibst eine Erinnerung auf</b>, gern mit Foto.</li>
+      <li><b>Danach kannst du gleich die nächste aufschreiben.</b> Eine nach der anderen, so viele du möchtest.</li>
+      <li><b>Nur die Familie sieht deine Erinnerungen.</b> Sie sind nicht öffentlich. Du brauchst keine Anmeldung.</li>
+      <li><b>Bis zum <span id="untilHow"></span></b> kannst du etwas aufschreiben, auch später von zu Hause. Danach entsteht das Buch.</li>
+    </ol>
+    <div class="nav"><button class="btn big" type="button" data-go="1">Los geht’s</button><button class="back" type="button" data-go="0">Zurück</button></div>
+  </section>
 </div>
 
 
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 <script src="vendor/supabase.js"></script>
-<script src="common.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="common.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
