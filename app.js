@@ -43,7 +43,7 @@
     screens.forEach(s => s.hidden = +s.dataset.s !== n);
     $("dots").innerHTML = n >= 1 && n <= 5 ? [1, 2, 3, 4].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("") : "";
     screens[n].querySelectorAll("[data-err]").forEach(e => e.textContent = "");
-    if (n === 2) drawTiles();
+    if (n === 2) { drawTiles(); $("topicH").textContent = sentCount() ? "Worum geht es diesmal?" : "Womit möchtest du anfangen?"; }
     if (n === 3) { drawQuestions(); drawDecades(); }
     if (n === 4) drawThumbs();
     if (n === 5) drawSummary();
@@ -73,6 +73,7 @@
     id === "author" ? $("relation").focus() : document.querySelector("[data-next='1']").click();
   }));
 
+  const sentCount = () => { try { return +sessionStorage.getItem("mm_sent") || 0; } catch { return 0; } };
   // ---------- Thema ----------
   function drawTiles() {
     $("tiles").innerHTML = C.chapters.map(c => `<button type="button" data-ch="${esc(c.id)}" aria-pressed="${c.id === chapterId}">${esc(c.label || c.title)}${c.hint ? `<small>${esc(c.hint)}</small>` : ""}</button>`).join("");
@@ -200,6 +201,7 @@
       const { error } = await db().from("entries").insert(row);
       if (error) throw new Error("Das Speichern hat nicht geklappt. Bitte tippe noch einmal auf „Erinnerung abschicken“.");
       progress("Fertig", 1);
+      try { sessionStorage.setItem("mm_sent", sentCount() + 1); } catch {}
       files.forEach(f => URL.revokeObjectURL(f.url)); files = [];
       ["body", "place"].forEach(id => $(id).value = ""); chapterId = null; era = null; question = null; save();
       go(LAST);
