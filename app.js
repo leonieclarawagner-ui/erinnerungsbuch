@@ -14,7 +14,7 @@
   $("doneIcon").innerHTML = MOUNTAIN;
   const first = P.firstName || P.name.split(" ")[0];
   document.querySelectorAll("[data-first]").forEach(el => el.textContent = first);
-  $("startBtn").textContent = `Eine Erinnerung an ${first} teilen`;
+  $("startBtn").textContent = "Eine Erinnerung aufschreiben";
   if (C.collectUntil) {
     const until = C.collectUntil.replace(" ", "\u00a0");
     $("untilNote").textContent = `Du kannst bis zum ${until} etwas teilen. Danach entsteht daraus das Buch.`;

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <style>
 /* Groß, klar, eine Frage pro Bildschirm: gemacht auch für ältere Gäste */
 body{font-size:19px;line-height:1.55}
@@ -36,6 +36,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .welcome .hand{margin-top:14px}
 .welcome h1{margin-top:2px}
 .inmem{font-size:15px;color:#8a938f;letter-spacing:.04em;margin:0}
+.howto{background:#fff;border:2px solid var(--grey);border-radius:16px;padding:12px 16px;font-size:17px;color:var(--ink);margin:22px auto 0;max-width:34ch;text-wrap:pretty}
+.howto b{color:var(--green)}
 .note{font-size:16px;color:var(--muted);text-align:center;margin:22px auto 0;max-width:34ch}
 .done .note{margin-top:0}
 .pick.alt{min-height:110px;margin-top:12px;border-style:solid;border-width:2px}
@@ -112,8 +114,9 @@ input.small{font-size:18px;padding:12px 16px}
     <p class="dates" id="dates"></p>
     <p class="hand">Weißt du noch?</p>
     <p class="quote" id="quote" hidden></p>
-    <p class="lead">Schön, dass du hier bist. Wir sammeln Erinnerungen an <span data-first></span>: kleine Geschichten, Fotos und Momente, die ihr miteinander hattet. Daraus entsteht ein Buch für seine Familie.</p>
+    <p class="lead">Schön, dass du hier bist. Wir sammeln Erinnerungen an <span data-first></span> und machen daraus ein Buch für seine Familie.</p>
     <p class="lead soft">Was ist dir von <span data-first></span> geblieben? Jede Erinnerung zählt, auch eine ganz kleine.</p>
+    <p class="howto"><b>So geht’s:</b> Schreib eine Erinnerung nach der anderen. Nach jeder kannst du gleich die nächste aufschreiben, so viele du möchtest.</p>
     <p class="note">Nur für die Familie, nicht öffentlich.<br><span id="untilNote"></span></p>
     <p class="testmode" id="testmode" hidden>Testmodus: noch nicht mit der Datenbank verbunden. Es wird nichts gespeichert.</p>
     <div class="nav"><button class="btn big" type="button" data-go="1" id="startBtn">Erinnerung teilen</button></div>
@@ -145,6 +148,7 @@ input.small{font-size:18px;padding:12px 16px}
     <p class="prompt" id="prompt" hidden></p>
     <label class="f sr" for="body">Deine Erinnerung</label>
     <textarea id="body" maxlength="6000" placeholder="Ich weiß noch, wie …"></textarea>
+    <p class="tip" style="margin-top:6px">Bitte hier nur <b>eine</b> Erinnerung. Weitere kannst du danach aufschreiben.</p>
     <button class="helpbtn" type="button" id="helpBtn" aria-expanded="false">Ich brauche Hilfe beim Erinnern</button>
     <div id="helpBox" hidden>
       <p class="tip" style="margin-top:4px">Tippe auf eine Frage, die dich anspricht.</p>
@@ -196,16 +200,16 @@ input.small{font-size:18px;padding:12px 16px}
     <div id="doneIcon"></div>
     <h2>Danke dir.</h2>
     <p class="lead">Deine Erinnerung ist angekommen und wird ein Teil des Buchs.</p>
-    <p class="lead" style="color:var(--ink)"><b>Fällt dir noch etwas ein?</b> Du kannst so viele Erinnerungen teilen, wie du möchtest, auch später von zu Hause aus.</p>
+    <p class="lead" style="color:var(--ink)"><b>Fällt dir noch etwas ein?</b> Du kannst so viele Erinnerungen aufschreiben, wie du möchtest, auch später von zu Hause aus.</p>
     <p class="note" id="untilDone"></p>
-    <div class="nav"><button class="btn big" type="button" id="again">Noch eine Erinnerung teilen</button><button class="btn big ghost" type="button" id="finish">Fertig</button></div>
+    <div class="nav"><button class="btn big" type="button" id="again">Noch eine Erinnerung aufschreiben</button><button class="btn big ghost" type="button" id="finish">Fertig</button></div>
   </section>
 </div>
 
 
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 <script src="vendor/supabase.js"></script>
-<script src="common.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="common.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
