@@ -183,7 +183,7 @@
       flushShort();
     }
 
-    page("green back", `<div><p>Auf immer<br>Wiedersehen.</p>${logo(true)}</div>`);
+    page("green back", `<div>${logo(true)}</div>`);
 
     // Seitenzahlen
     const pages = [...book.querySelectorAll(".pg")];

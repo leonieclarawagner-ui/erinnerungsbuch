@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <style>
 /* Groß, klar, eine Frage pro Bildschirm: gemacht auch für ältere Gäste */
 body{font-size:19px;line-height:1.55}
@@ -21,7 +21,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .screen{flex:1;display:flex;flex-direction:column;padding-top:18px}
 .screen h1{font-size:clamp(32px,8vw,44px);margin:0 0 10px}
 .screen h2{font-size:clamp(28px,7vw,36px);margin:0 0 8px}
-.lead{color:var(--muted);margin:0 0 22px}
+.lead{color:var(--muted);margin:0 0 22px;text-wrap:pretty}
+.welcome .lead,.note{text-wrap:balance}
 .stepno{font-weight:600;color:var(--orange);font-size:17px;margin:0 0 6px}
 .portrait{width:170px;height:170px;margin:12px auto 18px;border-radius:50%;overflow:hidden;background:var(--green);display:grid;place-items:center;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--grey)}
 .portrait img{width:100%;height:100%;object-fit:cover}
@@ -77,8 +78,12 @@ textarea{min-height:240px;resize:vertical;line-height:1.5}
 .sending{text-align:center;margin-top:16px;color:var(--green)}
 .meter{height:12px;background:var(--grey);border-radius:9px;overflow:hidden;margin-top:10px}
 .meter i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
-.done{text-align:center}
-.done svg{width:110px;fill:var(--green);margin:20px auto 10px;display:block}
+.done{text-align:center;align-items:center}
+.done>*{width:100%;max-width:30ch;margin-left:auto;margin-right:auto}
+.done svg{width:84px;fill:var(--green);margin:28px auto 22px;display:block}
+.done h2{margin-bottom:14px}
+.done .lead{text-wrap:balance}
+.done .nav{max-width:none;margin-top:40px}
 .privacy{font-size:15px;color:var(--muted);margin:18px 0 0}
 .testmode{background:#fff3ec;border:2px solid var(--orange);border-radius:16px;padding:12px 16px;font-size:16px;margin-top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -198,9 +203,9 @@ input.small{font-size:18px;padding:12px 16px}
 </div>
 
 
-<script src="config.js?v=3"></script>
+<script src="config.js?v=5"></script>
 <script src="vendor/supabase.js"></script>
-<script src="common.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="common.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
