@@ -11,9 +11,9 @@ window.MM_CONFIG = {
   person: {
     name: "Kurt Renner",
     firstName: "Kurt",
-    dates: "",
+    dates: "1935 – 2026",
     // Foto liegt neben der Seite in assets/. Leer lassen, dann erscheint das Berg-Zeichen.
-    photo: "",
+    photo: "assets/kurt.jpg",
     // Ein Satz für die erste Seite. Leer lassen, wenn nicht gewünscht.
     quote: "",
   },
