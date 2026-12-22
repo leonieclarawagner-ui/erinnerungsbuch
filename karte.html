@@ -6,7 +6,7 @@
 <title>Karte für die Gäste · mount memory</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <style>
 /* Zwei Varianten:
    karte.html        eine Karte A6 quer (148 x 105 mm), z. B. für die Druckerei
@@ -20,9 +20,10 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .bogen .sheet{width:297mm;height:210mm}
 .bogen .grid{position:absolute;left:8.5mm;top:6mm;display:grid;grid-template-columns:var(--w) var(--w);grid-template-rows:var(--h) var(--h)}
 .crop{position:absolute;background:#9aa39f}
-.card{width:var(--w);height:var(--h);background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 43mm;gap:7mm;padding:8.5mm 9mm 8mm 10mm;
+.card{width:var(--w);height:var(--h);background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 43mm;gap:6mm;padding:10mm 10.5mm 9.5mm 11.5mm;
   color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Poppins,sans-serif}
-.single .card{padding:10mm 11mm 9mm 12mm}
+.single .card{padding:11mm 12mm 10mm 13mm}
+.card:not(.back)::before{content:"";position:absolute;inset:4.5mm;border:1.1mm solid var(--orange);border-radius:4mm;pointer-events:none}
 .card .left{display:flex;flex-direction:column;min-height:0;position:relative;z-index:1}
 .card .inmem{font-size:7.5pt;color:#8a938f;letter-spacing:.05em;margin:0}
 .card h1{font-family:Comfortaa,sans-serif;font-weight:400;font-size:20pt;line-height:1.05;color:var(--green);margin:.5mm 0 0}
@@ -62,9 +63,9 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
 <div class="sheet" id="sheet"></div>
 <div class="sheet" id="sheet2"></div>
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="common.js?v=14"></script>
+<script src="common.js?v=15"></script>
 <script>
 {
   const { C, MOUNTAIN, logo, esc } = MM, P = C.person;
