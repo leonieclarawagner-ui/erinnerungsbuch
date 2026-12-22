@@ -23,7 +23,6 @@ window.MM_CONFIG = {
     { id: "reisen", title: "Reisen & Urlaube", label: "Eine Reise oder ein Ausflug", hint: "Urlaube, Wanderungen, Erlebnisse unterwegs", q: "Wohin ging die Reise? Was ist dir von unterwegs geblieben?" },
     { id: "feste", title: "Feste & Familie", label: "Ein Fest oder ein Familienmoment", hint: "Geburtstage, Weihnachten, gemeinsame Abende", q: "Welches Fest, welcher Abend, welche Runde bleibt dir im Kopf?" },
     { id: "meilensteine", title: "Meilensteine & Erfolge", label: "Etwas, worauf er stolz war", hint: "Wendepunkte, Erfolge, besondere Tage", q: "Welcher Moment war ein Wendepunkt oder ein großer Stolz?" },
-    { id: "rezepte", title: "Rezepte & Küche", label: "Ein Rezept", hint: "Ein Gericht, das zu ihm gehört", q: "Welches Gericht gehört zu ihm? Zutaten, Zubereitung oder die Geschichte dazu." },
     { id: "worte", title: "Was ich dir noch sagen will", label: "Ein paar Worte an Kurt", hint: "Was du ihm noch sagen möchtest", q: "Was möchtest du ihm noch sagen?" },
     { id: "anderes", title: "Erinnerungen", label: "Etwas anderes", hint: "Wenn nichts davon passt, oder nur Fotos", q: "Was fällt dir zuerst ein, wenn du an ihn denkst?" },
   ],

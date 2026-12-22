@@ -114,7 +114,7 @@
     $("stats").textContent = `${visible.length} Erinnerungen von ${authors.length} Menschen, ${photos} Fotos und Videos${demo ? " · Beispieldaten" : ""}`;
 
     page("green cover", `<div><div class="portrait">${P.photo ? `<img src="${esc(P.photo)}" alt="">` : MOUNTAIN}</div>
-      <h1>${esc(P.name)}</h1><p class="dates">${esc(P.dates)}</p></div>${logo(true)}`);
+      <p class="inmem">In Erinnerung an</p><h1>${esc(P.name)}</h1><p class="dates">${esc(P.dates)}</p></div>${logo(true)}`);
     page("title", `<p class="hand">Weißt du noch?</p>
       <blockquote>${P.quote ? `„${esc(P.quote)}“` : `${esc(P.firstName || P.name.split(" ")[0])}, so wie wir ihn erlebt haben. Erzählt von den Menschen, die ihn kannten und gern hatten.`}</blockquote>
       <div class="who"><b>${authors.length === 1 ? "Ein Mensch erinnert sich" : `${authors.length} Menschen erinnern sich`}</b>${authors.map(esc).join(" · ")}</div>`);
@@ -232,7 +232,7 @@
         media: [im("#9cc3d5", "#f6e7d0", "#6f9f9a"), im("#f3c7a6", "#fbeee0", "#b98d6a"), im("#bcd6c8", "#f4efe6", "#7aa58d")] },
       { id: "2", created_at: d(8), author: "Thomas", relation: "Kollege", chapter: "alltag", title: "Der Kaffee um zehn", year: "2000er Jahre", body: "Pünktlich um zehn stand die Tasse auf meinem Tisch. Ohne Worte, jeden Tag, zwölf Jahre lang.", media: [] },
       { id: "3", created_at: d(7), author: "Maria", relation: "Schwester", chapter: "alltag", title: "Das Lachen", body: "Wenn du gelacht hast, hat der ganze Raum mitgelacht. Auch die, die den Witz nicht verstanden hatten.", media: [] },
-      { id: "4", created_at: d(6), author: "Jonas", relation: "Enkel", chapter: "rezepte", title: "Omas Marmorkuchen", year: "1970er Jahre", place: "",
+      { id: "4", created_at: d(6), author: "Jonas", relation: "Enkel", chapter: "alltag", title: "Omas Marmorkuchen", year: "1970er Jahre", place: "",
         body: "250 g Butter, 250 g Zucker, 5 Eier, 500 g Mehl, 1 Päckchen Backpulver, 125 ml Milch, 2 EL Kakao.\n\nButter und Zucker schaumig rühren, Eier einzeln dazu. Mehl mit Backpulver und Milch unterheben. Ein Drittel des Teigs mit Kakao verrühren, abwechselnd in die Form geben und mit der Gabel einmal durchziehen. 60 Minuten bei 175 Grad.\n\nDas Wichtigste hat nie im Rezept gestanden: Der Kuchen wurde immer erst angeschnitten, wenn alle am Tisch saßen.",
         media: [im("#e8cfae", "#fbf3e6", "#c99c6a")] },
       { id: "5", created_at: d(5), author: "Sabine", relation: "Freundin seit der Schulzeit", chapter: "meilensteine", title: "Der erste Marathon", year: "2004", place: "Berlin",
