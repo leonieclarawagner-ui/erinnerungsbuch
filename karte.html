@@ -75,7 +75,6 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
       <div class="qr">${qr}</div>
       <div class="scan">Mit der Handykamera scannen.<br>Ohne Anmeldung.</div>
       ${C.collectUntil ? `<div class="until">Bis zum ${esc(C.collectUntil)}</div>` : ""}
-      <div class="url">${url.replace(/^https?:\/\//, "").replace(/\/$/, "").split("/").map(esc).join("/<br>")}</div>
     </div>
     ${MOUNTAIN.replace("<svg", '<svg class="hill"')}
   </div>`;
