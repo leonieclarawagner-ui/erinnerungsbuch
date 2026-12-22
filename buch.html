@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400;600&family=Poppins:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-@page{size:210mm 210mm;margin:0}
+@page{size:210mm 270mm;margin:0}
 body{background:#e9e4dc}
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--grey);padding:12px 20px}
 .bar>div{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
@@ -31,8 +31,8 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--green);min-height
 .help{max-width:1100px;margin:10px auto 0;padding:0 20px;font-size:13px;color:var(--muted)}
 #book{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 12px 80px}
 
-/* Eine Buchseite: 210 × 210 mm */
-.pg{width:210mm;height:210mm;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 10px 30px -18px rgba(0,0,0,.45);zoom:var(--z,1);flex:none;
+/* Eine Buchseite: 210 × 270 mm (Saal Digital Fotobuch 21 x 28, Endformat) */
+.pg{width:210mm;height:270mm;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 10px 30px -18px rgba(0,0,0,.45);zoom:var(--z,1);flex:none;
   font:10.5pt/1.55 Poppins,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg .no{position:absolute;bottom:8mm;left:0;right:0;text-align:center;font-size:8pt;color:var(--muted)}
 .pg.green{background:var(--green);color:#fff}
@@ -44,20 +44,21 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--green);min-height
 .cover .portrait svg{width:60%;fill:var(--paper);margin-top:22%}
 .cover h1{color:#fff;font-size:34pt;line-height:1.1}
 .cover .dates{font-family:Comfortaa,sans-serif;font-size:14pt;color:#cfe0da;margin-top:4mm}
-.cover .logo{position:absolute;bottom:12mm;left:50%;transform:translateX(-50%);color:#fff}
-.cover .logo svg{fill:#fff}
+.cover .logo{position:absolute;bottom:14mm;left:50%;transform:translateX(-50%);height:7mm}
+.back .logo{height:7mm;margin:0 auto}
 
-.title{padding:28mm 24mm;display:flex;flex-direction:column;justify-content:center}
+
+.title{padding:34mm 26mm;display:flex;flex-direction:column;justify-content:center}
 .title .hand{font-size:24pt;margin:0}
 .title blockquote{font-family:Comfortaa,sans-serif;font-size:20pt;line-height:1.35;color:var(--green);margin:6mm 0 12mm}
 .title .who{font-size:10pt;color:var(--muted);line-height:1.7}
 .title .who b{display:block;color:var(--green);font-size:11pt;margin-bottom:2mm}
 
-.chap{display:flex;flex-direction:column;justify-content:flex-end;padding:24mm}
+.chap{display:flex;flex-direction:column;justify-content:flex-end;padding:28mm 24mm}
 .chap .hand{font-size:22pt;color:#ffb08f;margin:0}
 .chap h2{color:#fff;font-size:38pt;margin:2mm 0 6mm}
 .chap .cnt{color:#cfe0da;font-size:11pt}
-.chap svg.m{position:absolute;right:-12mm;top:18mm;width:120mm;fill:rgba(255,255,255,.07)}
+.chap svg.m{position:absolute;right:-14mm;top:26mm;width:150mm;fill:rgba(255,255,255,.07)}
 
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .cap{position:absolute;left:0;right:0;bottom:0;padding:30mm 16mm 14mm;background:linear-gradient(transparent,rgba(20,38,31,.82));color:#fff}
@@ -65,14 +66,14 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--green);min-height
 .hero .cap p{margin:3mm 0 0;font-size:10pt;color:#e7efe9}
 .hero .no{color:#fff;opacity:.7}
 
-.text{padding:18mm 20mm 20mm;display:flex;flex-direction:column}
+.text{padding:22mm 22mm 24mm;display:flex;flex-direction:column}
 .text .meta{font-size:9pt;color:var(--petrol);margin:0 0 2mm}
 .text h3{font-family:Comfortaa,sans-serif;font-weight:400;font-size:19pt;line-height:1.2;color:var(--green);margin:0 0 5mm}
 .text .body{white-space:pre-line;flex:1 1 auto;overflow:hidden}
 .text .body p{margin:0 0 3mm}
 .text .sig{font-family:Caveat,cursive;font-size:17pt;color:var(--orange);margin-top:4mm;text-align:right;line-height:1.1}
 .text .sig small{display:block;font:8.5pt Poppins,sans-serif;color:var(--muted)}
-.text .pics{display:grid;grid-auto-flow:column;gap:3mm;height:62mm;margin:0 0 6mm}
+.text .pics{display:grid;grid-auto-flow:column;gap:3mm;height:86mm;margin:0 0 6mm}
 .text .pics img{width:100%;height:100%;object-fit:cover;border-radius:3mm}
 .text.big{justify-content:center;padding:24mm 26mm}.text.big .body{font-size:15pt;line-height:1.5;flex:0 1 auto}.text.big h3{font-size:24pt}
 .text.half{padding:14mm 20mm;font-size:12pt}
@@ -81,11 +82,11 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--green);min-height
 .text.half h3{font-size:15pt;margin-bottom:3mm}
 .text .cont{font-size:9pt;color:var(--muted);margin:0 0 4mm}
 
-.grid{padding:12mm;display:grid;gap:3mm}
+.grid{padding:14mm 12mm;display:grid;gap:3mm}
 .grid img,.grid .vid{width:100%;height:100%;object-fit:cover;border-radius:3mm;min-height:0}
 .grid.n1{grid-template:1fr/1fr}
-.grid.n2{grid-template:1fr/1fr 1fr}
-.grid.n3{grid-template:1fr 1fr/1.4fr 1fr}.grid.n3>:first-child{grid-row:span 2}
+.grid.n2{grid-template:1fr 1fr/1fr}
+.grid.n3{grid-template:1.3fr 1fr/1fr 1fr}.grid.n3>:first-child{grid-column:span 2}
 .grid.n4{grid-template:1fr 1fr/1fr 1fr}
 .grid .no{bottom:4mm}
 
@@ -98,7 +99,7 @@ details.mod summary{cursor:pointer;font-weight:600;color:var(--green);min-height
 
 .back{display:grid;place-items:center;text-align:center;padding:30mm}
 .back p{font-family:Comfortaa,sans-serif;font-size:20pt;line-height:1.35;margin:0 0 14mm}
-.back .logo{color:#fff}.back .logo svg{fill:#fff}
+
 
 .empty{max-width:520px;text-align:center;color:var(--muted);background:var(--paper);border-radius:24px;padding:28px}
 

@@ -1,8 +1,8 @@
 // Gemeinsame Helfer für Gäste-Seite und Buch.
 window.MM = (() => {
   const C = window.MM_CONFIG;
-  const MOUNTAIN = '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M3 61C3 50 9 30 15 16 19 7 23 3 27 3c5 0 8 7 10 16 1 7 3 15 6 15 3 0 4-6 6-11 3-7 8-11 15-11 9 0 17 9 22 22 3 8 4 15 4 18 0 3-3 3-12 3H10C5 64 3 64 3 61z"/></svg>';
-  const logo = () => `<span class="logo">${MOUNTAIN}<span>ount memory</span></span>`;
+  const MOUNTAIN = '<svg viewBox="0 0 551 360" aria-hidden="true"><path d="M155.578 9.48051C97.1798 17.8854 -4.91793 330.168 10.5818 340.174C26.0815 350.18 536.57 358.685 541.57 339.674C546.57 320.663 507.028 193.605 471.029 134.77C435.03 75.9357 388.177 78.1914 370.185 86.1088C341.373 98.7882 329.992 123.708 320.793 160.129C311.593 196.55 303.742 211.766 298.575 215.101C292.242 220.604 275.776 225.007 260.576 198.591C241.577 165.572 228.577 -1.02564 155.578 9.48051Z"/></svg>';
+  const logo = (light = false) => `<img class="logo" src="assets/wordmark${light ? "-weiss" : ""}.png" alt="mount memory">`;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const configured = () => !!(C.supabaseUrl && C.supabaseAnonKey && window.supabase);
   let client = null;

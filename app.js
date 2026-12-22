@@ -12,9 +12,16 @@
   $("name").textContent = P.name; $("dates").textContent = P.dates;
   if (P.quote) { $("quote").textContent = `„${P.quote}“`; $("quote").hidden = false; }
   $("doneIcon").innerHTML = MOUNTAIN;
+  const first = P.firstName || P.name.split(" ")[0];
+  document.querySelectorAll("[data-first]").forEach(el => el.textContent = first);
+  $("startBtn").textContent = `Eine Erinnerung an ${first} teilen`;
+  if (C.collectUntil) {
+    $("untilNote").textContent = `Du kannst bis zum ${C.collectUntil} etwas teilen. Danach entsteht daraus das Buch.`;
+    $("untilDone").textContent = `Gesammelt wird bis zum ${C.collectUntil}. Danach entsteht das Buch.`;
+  }
   document.title = `Erinnerungen an ${P.name} · mount memory`;
   if (!configured()) $("testmode").hidden = false;
-  $("pickHint").textContent = `Videos bis etwa 1 Minute (${C.maxVideoMB} MB).`;
+  $("pickHint").textContent = `Bis zu ${C.maxFiles} Fotos. Kurze Videos gehen auch.`;
 
   // ---------- Entwurf merken, falls die Seite versehentlich neu lädt ----------
   const FIELDS = ["author", "relation", "body", "place"];
@@ -67,7 +74,7 @@
 
   // ---------- Thema ----------
   function drawTiles() {
-    $("tiles").innerHTML = C.chapters.map(c => `<button type="button" data-ch="${esc(c.id)}" aria-pressed="${c.id === chapterId}">${esc(c.title)}</button>`).join("");
+    $("tiles").innerHTML = C.chapters.map(c => `<button type="button" data-ch="${esc(c.id)}" aria-pressed="${c.id === chapterId}">${esc(c.label || c.title)}${c.hint ? `<small>${esc(c.hint)}</small>` : ""}</button>`).join("");
   }
   $("tiles").addEventListener("click", e => {
     const b = e.target.closest("[data-ch]"); if (!b) return;
@@ -111,7 +118,8 @@
     $("thumbs").innerHTML = files.map((f, i) => `<div class="thumb">${f.kind === "video"
       ? `<video src="${f.url}" muted playsinline preload="metadata"></video><span class="tag">Video</span>`
       : `<img src="${f.url}" alt="">`}<button type="button" data-rm="${i}">Entfernen</button></div>`).join("");
-    $("pickLabel").textContent = files.length ? "Noch ein Foto hinzufügen" : "Foto auswählen";
+    $("pickLabel").textContent = files.length ? "Weitere Fotos auswählen" : "Fotos aus dem Handy auswählen";
+    $("camLabel").textContent = files.length ? "Noch ein Foto aufnehmen" : "Mit der Kamera fotografieren";
     $("photoNext").textContent = files.length ? "Weiter" : "Ohne Foto weiter";
   }
   function addFiles(list) {
@@ -125,7 +133,7 @@
     }
     drawThumbs(); err(msg);
   }
-  $("files").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  ["files", "camera"].forEach(id => $(id).addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; }));
   $("thumbs").addEventListener("click", e => {
     const i = e.target.closest("[data-rm]")?.dataset.rm; if (i == null) return;
     URL.revokeObjectURL(files[i].url); files.splice(+i, 1); drawThumbs();
@@ -134,7 +142,7 @@
   // ---------- Zusammenfassung ----------
   function drawSummary() {
     const rows = [["Von", [$("author").value.trim(), $("relation").value.trim()].filter(Boolean).join(", ")],
-      ["Thema", chapter(chapterId).title],
+      ["Thema", chapter(chapterId).label || chapter(chapterId).title],
       ["Erinnerung", $("body").value.trim() || "(nur Fotos)"],
       ["Wann und wo", [when(), $("place").value.trim()].filter(Boolean).join(", ")],
       ["Fotos und Videos", files.length ? `${files.length} ausgewählt` : "keine"]];

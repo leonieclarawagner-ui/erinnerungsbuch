@@ -12,8 +12,7 @@ h3{font:600 17px/1.3 Poppins,sans-serif;color:var(--green);margin:0}
 a{color:var(--petrol)}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.logo{display:inline-flex;align-items:flex-end;gap:2px;color:var(--green);text-decoration:none;font-family:Comfortaa,sans-serif;font-size:18px;line-height:1}
-.logo svg{height:22px;width:auto;fill:currentColor}
+.logo{display:block;height:22px;width:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
 .btn[disabled]{opacity:.55;cursor:wait}
 .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}

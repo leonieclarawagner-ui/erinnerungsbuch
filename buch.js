@@ -71,7 +71,7 @@
   const exact = y => /^\D*\d{4}\D*$/.test(String(y || "")) && !/er\b|Jahre/.test(y);
   const sortYear = e => { const y = yearOf(e.year); return y == null ? 99999 : exact(e.year) ? y : y + 5; };
   const birth = (() => { const m = String(P.dates).match(/(\d{4})/); return m ? +m[1] : null; })();
-  const metaLine = e => [chapter(e.chapter).title, e.place, e.year].filter(Boolean).map(esc).join(" · ");
+  const metaLine = e => [e.chapter === "anderes" ? "" : chapter(e.chapter).title, e.place, e.year].filter(Boolean).map(esc).join(" · ");
   const sig = e => `<div class="sig">${esc(e.author)}${e.relation ? `<small>${esc(e.relation)}</small>` : ""}</div>`;
 
   function page(cls, html) {
@@ -114,9 +114,9 @@
     $("stats").textContent = `${visible.length} Erinnerungen von ${authors.length} Menschen, ${photos} Fotos und Videos${demo ? " · Beispieldaten" : ""}`;
 
     page("green cover", `<div><div class="portrait">${P.photo ? `<img src="${esc(P.photo)}" alt="">` : MOUNTAIN}</div>
-      <h1>${esc(P.name)}</h1><p class="dates">${esc(P.dates)}</p></div>${logo()}`);
+      <h1>${esc(P.name)}</h1><p class="dates">${esc(P.dates)}</p></div>${logo(true)}`);
     page("title", `<p class="hand">Weißt du noch?</p>
-      <blockquote>${P.quote ? `„${esc(P.quote)}“` : `Erinnerungen an ${esc(P.name)}, gesammelt von den Menschen, die sie geteilt haben.`}</blockquote>
+      <blockquote>${P.quote ? `„${esc(P.quote)}“` : `${esc(P.firstName || P.name.split(" ")[0])}, so wie wir ihn erlebt haben. Erzählt von den Menschen, die ihn kannten und gern hatten.`}</blockquote>
       <div class="who"><b>${authors.length === 1 ? "Ein Mensch erinnert sich" : `${authors.length} Menschen erinnern sich`}</b>${authors.map(esc).join(" · ")}</div>`);
 
     if (!visible.length) {
@@ -183,7 +183,7 @@
       flushShort();
     }
 
-    page("green back", `<div><p>Auf immer<br>Wiedersehen.</p>${logo()}</div>`);
+    page("green back", `<div><p>Auf immer<br>Wiedersehen.</p>${logo(true)}</div>`);
 
     // Seitenzahlen
     const pages = [...book.querySelectorAll(".pg")];
@@ -213,7 +213,7 @@
   }
 
   function fitZoom() {
-    const mm = 793.7; // 210 mm in CSS-Pixeln
+    const mm = 793.7; // 210 mm Seitenbreite in CSS-Pixeln
     document.documentElement.style.setProperty("--z", Math.min(1, (innerWidth - 24) / mm).toFixed(3));
   }
   addEventListener("resize", fitZoom);
