@@ -38,11 +38,21 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .until{font-size:8.5pt;background:var(--orange);color:#fff;border-radius:99px;padding:1mm 3.5mm;font-weight:600;white-space:nowrap}
 .url{font-size:6.5pt;color:var(--muted);line-height:1.35}
 .hill{position:absolute;right:-10mm;bottom:-16mm;width:56mm;fill:var(--green);opacity:.07;z-index:0}
+.back{display:flex;flex-direction:column;padding:9mm 11mm 8mm}
+.back .bh{font-family:Comfortaa,sans-serif;font-size:13pt;color:var(--green);margin:0}
+.back .bh .hand{font-size:15pt;margin:0 0 0 2mm;display:inline}
+.back .lines{flex:1;display:flex;flex-direction:column;margin:0 0 0}
+.back .lines i{display:block;border-bottom:.3mm solid #b9c4bf;flex:1}
+.back .from{display:flex;gap:3mm;align-items:flex-end;font-size:8.5pt;color:var(--green);font-weight:600;height:9mm;margin:0 0 3.5mm}
+.back .from i{flex:1;border-bottom:.3mm solid #b9c4bf}
+.back .foot{font-size:7.5pt;line-height:1.4;color:var(--muted);margin:0;text-wrap:pretty}
+.back .foot b{color:var(--green)}
+.sheet+.sheet{margin-top:0}
 @page{size:148mm 105mm;margin:0}
 @media print{
   body{background:none;padding:0;display:block}
   .tools{display:none}
-  .sheet{box-shadow:none}
+  .sheet{box-shadow:none;break-after:page}
 }
 </style>
 <style id="pageSize"></style>
@@ -51,6 +61,7 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 <div class="tools"><p id="hint"></p>
 <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
 <div class="sheet" id="sheet"></div>
+<div class="sheet" id="sheet2"></div>
 <script src="config.js?v=6"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="common.js?v=6"></script>
@@ -77,6 +88,12 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
       ${C.collectUntil ? `<div class="until">Bis zum ${esc(C.collectUntil)}</div>` : ""}
     </div>
   </div>`;
+  const back = () => `<div class="card back">
+    <p class="bh">Meine Erinnerung an ${esc(first)}</p>
+    <div class="lines">${"<i></i>".repeat(6)}</div>
+    <div class="from">Von <i></i></div>
+    <p class="foot"><b>Lieber mit Stift?</b> Schreib einfach hier. Danach die Karte über den QR-Code auf der Vorderseite abfotografieren und hochladen${C.returnTo ? ` oder ${esc(C.returnTo)} zurückgeben` : ""}.</p>
+  </div>`;
   const bogen = location.hash === "#bogen";
   const sheet = document.getElementById("sheet");
   if (bogen) {
@@ -87,10 +104,13 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
     for (const x of xs) { marks.push(`<i class="crop" style="left:${x - .1}mm;top:${6 - L - 1}mm;width:.2mm;height:${L}mm"></i>`, `<i class="crop" style="left:${x - .1}mm;top:${204 + 1}mm;width:.2mm;height:${L}mm"></i>`); }
     for (const y of ys) { marks.push(`<i class="crop" style="top:${y - .1}mm;left:${8.5 - L - 1}mm;height:.2mm;width:${L}mm"></i>`, `<i class="crop" style="top:${y - .1}mm;left:${288.5 + 1}mm;height:.2mm;width:${L}mm"></i>`); }
     sheet.innerHTML = `<div class="grid">${card()}${card()}${card()}${card()}</div>${marks.join("")}`;
-    document.getElementById("hint").textContent = "Druckbogen A4 quer mit 4 Karten. Drucken mit Papierformat A4, Querformat, Skalierung 100 % (nicht „an Seite anpassen“), Hintergrundgrafiken an. Danach an den Strichen am Rand schneiden.";
+    // Rückseite: gleiche Raster-Position. Bogen ist symmetrisch und alle Rückseiten sind gleich, daher passt es bei jedem Wenden.
+    document.getElementById("sheet2").innerHTML = `<div class="grid">${back()}${back()}${back()}${back()}</div>`;
+    document.getElementById("hint").textContent = "Druckbogen A4 quer mit 4 Karten, Seite 1 vorne, Seite 2 hinten. Beidseitig drucken, an der kurzen Kante wenden, mit Papierformat A4, Querformat, Skalierung 100 % (nicht „an Seite anpassen“), Hintergrundgrafiken an. Danach an den Strichen am Rand schneiden.";
   } else {
     document.body.classList.add("single");
     sheet.innerHTML = card();
+    document.getElementById("sheet2").innerHTML = back();
     document.getElementById("hint").textContent = "Eine Karte A6 quer (14,8 × 10,5 cm). Für viele Karten am besten karte.html#bogen nehmen.";
   }
   document.getElementById("print").addEventListener("click", () => window.print());
