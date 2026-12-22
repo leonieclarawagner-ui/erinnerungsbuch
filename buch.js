@@ -50,7 +50,7 @@
     $("modlist").innerHTML = entries.map(e => `<label class="${e.hidden ? "off" : ""}">
       <input type="checkbox" data-id="${esc(e.id)}" ${e.hidden ? "" : "checked"}>
       <span><b>${esc(e.title || (e.body || "").slice(0, 60) || "Foto-Beitrag")}</b><br>
-      <small>${esc(e.author)} · ${esc(chapter(e.chapter).title)} · ${(e.media || []).length} Medien · ${new Date(e.created_at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}</small></span></label>`).join("")
+      <small>${esc(e.author)}${e.contact ? ` (${esc(e.contact)})` : ""} · ${esc(chapter(e.chapter).title)} · ${(e.media || []).length} Medien · ${new Date(e.created_at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}</small></span></label>`).join("")
       || "<p>Noch keine Beiträge.</p>";
   }
   $("modlist").addEventListener("change", async e => {

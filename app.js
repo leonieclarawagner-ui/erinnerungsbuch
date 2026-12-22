@@ -25,7 +25,7 @@
   $("pickHint").textContent = `Bis zu ${C.maxFiles} Fotos. Kurze Videos gehen auch.`;
 
   // ---------- Entwurf merken, falls die Seite versehentlich neu lädt ----------
-  const FIELDS = ["author", "relation", "body", "place"];
+  const FIELDS = ["author", "relation", "contact", "body", "place"];
   const save = () => { try { localStorage.setItem("mm_draft", JSON.stringify({ ...Object.fromEntries(FIELDS.map(f => [f, $(f).value])), chapterId, era, question })); } catch {} };
   try {
     const d = JSON.parse(localStorage.getItem("mm_draft") || "{}");
@@ -68,9 +68,9 @@
       go(5);
     }
   });
-  ["author", "relation"].forEach(id => $(id).addEventListener("keydown", e => {
+  ["author", "relation", "contact"].forEach(id => $(id).addEventListener("keydown", e => {
     if (e.key !== "Enter") return; e.preventDefault();
-    id === "author" ? $("relation").focus() : document.querySelector("[data-next='1']").click();
+    id === "author" ? $("relation").focus() : id === "relation" ? $("contact").focus() : document.querySelector("[data-next='1']").click();
   }));
 
   // ---------- Thema ----------
@@ -151,14 +151,17 @@
   }
 
   // ---------- Senden ----------
-  const shrink = file => new Promise(resolve => {
+  // Fotos für den Druck: lange Kante bis 3200 px (reicht ganzseitig im 21 x 28 Buch).
+  // Klappt das auf einem älteren Handy nicht, wird es mit 2200 px noch einmal versucht.
+  const shrink = async file => (await shrinkTo(file, 3200)) || shrinkTo(file, 2200);
+  const shrinkTo = (file, max) => new Promise(resolve => {
     const img = new Image();
     img.onload = () => {
-      const s = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
       const w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
       const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-      cv.getContext("2d").drawImage(img, 0, 0, w, h);
-      cv.toBlob(b => resolve(b ? { blob: b, w, h } : null), "image/jpeg", 0.86);
+      try { cv.getContext("2d").drawImage(img, 0, 0, w, h); } catch { return resolve(null); }
+      cv.toBlob(b => { cv.width = cv.height = 0; resolve(b ? { blob: b, w, h } : null); }, "image/jpeg", 0.85);
     };
     img.onerror = () => resolve(null);
     img.src = URL.createObjectURL(file);
@@ -189,11 +192,15 @@
       }
       progress("Fast fertig …", (steps - 1) / steps);
       const body = $("body").value.trim();
-      const { error } = await db().from("entries").insert({
+      const row = {
         author: $("author").value.trim(), relation: $("relation").value.trim() || null, chapter: chapterId,
         title: body && question ? question : null, body: body || null,
         year: when() || null, place: $("place").value.trim() || null, media,
-      });
+      };
+      const contact = $("contact").value.trim();
+      let { error } = await db().from("entries").insert(contact ? { ...row, contact } : row);
+      // Falls die Datenbank das Kontaktfeld (noch) nicht kennt: ohne Kontakt speichern, damit nichts verloren geht
+      if (error && contact) ({ error } = await db().from("entries").insert(row));
       if (error) throw new Error("Das Speichern hat nicht geklappt. Bitte tippe noch einmal auf „Erinnerung abschicken“.");
       progress("Fertig", 1);
       files.forEach(f => URL.revokeObjectURL(f.url)); files = [];

@@ -6,7 +6,7 @@
 <title>Karte für die Gäste · mount memory</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
 /* Zwei Varianten:
    karte.html        eine Karte A6 quer (148 x 105 mm), z. B. für die Druckerei
@@ -38,12 +38,12 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 .until{font-size:8.5pt;background:var(--orange);color:#fff;border-radius:99px;padding:1mm 3.5mm;font-weight:600;white-space:nowrap}
 .url{font-size:6.5pt;color:var(--muted);line-height:1.35}
 .hill{position:absolute;right:-10mm;bottom:-16mm;width:56mm;fill:var(--green);opacity:.07;z-index:0}
-.back{display:flex;flex-direction:column;padding:9mm 11mm 8mm}
+.back{display:flex;flex-direction:column;gap:0;padding:9mm 11mm 8mm}
 .back .bh{font-family:Comfortaa,sans-serif;font-size:13pt;color:var(--green);margin:0}
 .back .bh .hand{font-size:15pt;margin:0 0 0 2mm;display:inline}
 .back .lines{flex:1;display:flex;flex-direction:column;margin:0 0 0}
 .back .lines i{display:block;border-bottom:.3mm solid #b9c4bf;flex:1}
-.back .from{display:flex;gap:3mm;align-items:flex-end;font-size:8.5pt;color:var(--green);font-weight:600;height:9mm;margin:0 0 3.5mm}
+.back .from{display:flex;gap:3mm;align-items:flex-end;font-size:8.5pt;color:var(--green);font-weight:600;height:10mm;margin:0 0 4mm}
 .back .from i{flex:1;border-bottom:.3mm solid #b9c4bf}
 .back .foot{font-size:7.5pt;line-height:1.4;color:var(--muted);margin:0;text-wrap:pretty}
 .back .foot b{color:var(--green)}
@@ -62,9 +62,9 @@ body{background:#e9e4dc;margin:0;padding:24px 12px;display:flex;flex-direction:c
 <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button></div>
 <div class="sheet" id="sheet"></div>
 <div class="sheet" id="sheet2"></div>
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="common.js?v=6"></script>
+<script src="common.js?v=7"></script>
 <script>
 {
   const { C, MOUNTAIN, logo, esc } = MM, P = C.person;
