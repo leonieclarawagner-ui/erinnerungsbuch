@@ -42,8 +42,6 @@ window.MM_CONFIG = {
 
   // Bis wann gesammelt wird (nur Hinweistext, die Seite bleibt offen)
   collectUntil: "5. Januar",
-  // Wem man die beschriebene Karte zurückgeben kann (leer lassen, dann entfällt der Satz)
-  returnTo: "Leo",
 
   maxVideoMB: 50,
   maxFiles: 8,
