@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Comfortaa:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <style>
 /* Groß, klar, eine Frage pro Bildschirm: gemacht auch für ältere Gäste */
 body{font-size:19px;line-height:1.55}
@@ -36,10 +36,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .welcome .hand{margin-top:14px}
 .welcome h1{margin-top:2px}
 .inmem{font-size:15px;color:#8a938f;letter-spacing:.04em;margin:0}
-.steps{list-style:none;counter-reset:st;padding:0;margin:18px 0 0;display:grid;gap:14px}
-.steps li{counter-increment:st;position:relative;padding:14px 16px 14px 62px;background:#fff;border-radius:18px;border:2px solid var(--grey);line-height:1.45}
-.steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:600;display:grid;place-items:center;font-size:18px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:#fff;border-radius:18px;border:2px solid var(--grey);line-height:1.4}
+.steps svg{flex:none;width:30px;height:30px;margin-top:1px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .steps b{color:var(--green)}
+.how .nav{padding-top:20px}
 .howto{background:#fff;border:2px solid var(--grey);border-radius:16px;padding:12px 16px;font-size:17px;color:var(--ink);margin:22px auto 0;max-width:34ch;text-wrap:pretty}
 .howto b{color:var(--green)}
 .note{font-size:16px;color:var(--muted);text-align:center;margin:22px auto 0;max-width:34ch}
@@ -212,20 +213,19 @@ input.small{font-size:18px;padding:12px 16px}
 
   <section class="screen how" data-s="7" hidden>
     <h2>So funktioniert’s</h2>
-    <ol class="steps">
-      <li><b>Du schreibst eine Erinnerung auf</b>, gern mit Foto.</li>
-      <li><b>Danach kannst du gleich die nächste aufschreiben.</b> Eine nach der anderen, so viele du möchtest.</li>
-      <li><b>Nur die Familie sieht deine Erinnerungen.</b> Sie sind nicht öffentlich. Du brauchst keine Anmeldung.</li>
-      <li><b>Bis zum <span id="untilHow"></span></b> kannst du etwas aufschreiben, auch später von zu Hause. Danach entsteht das Buch.</li>
-    </ol>
+    <ul class="steps">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg><span><b>Schreib eine Erinnerung auf</b>, gern mit Foto. Danach kannst du die nächste aufschreiben.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Nur die Familie</b> sieht, was du schreibst.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Bis zum <span id="untilHow"></span></b> hast du Zeit, auch in Ruhe zu Hause.</span></li>
+    </ul>
     <div class="nav"><button class="btn big" type="button" data-go="1">Los geht’s</button><button class="back" type="button" data-go="0">Zurück</button></div>
   </section>
 </div>
 
 
-<script src="config.js?v=13"></script>
+<script src="config.js?v=14"></script>
 <script src="vendor/supabase.js"></script>
-<script src="common.js?v=13"></script>
-<script src="app.js?v=13"></script>
+<script src="common.js?v=14"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
